@@ -358,3 +358,12 @@ Segundo case: modelo da base multi-clube (Brasileiro sub-20). Contratações do 
 - 20/12: camada qualitativa — resposta do Caio Freitas (analista de desempenho / auxiliar técnico; não trabalha com mercado). O que ele observa que o número não mostra: comportamento, tomada de decisão, leitura dos espaços disponíveis, entendimento das vantagens. Na preleção descreve o jogador por características positivas e características a explorar. Uso: (1) ficha qualitativa do scout para a lista 2027 (os 4 itens em escala 1-5 + forte/a explorar), preenchida no vídeo, separada da nota do modelo; (2) nos relatórios, bloco automático 'pontos fortes' (percentis altos) e 'a explorar' (percentis baixos); (3) medidas aproximadas só onde há dado de evento (StatsBomb 360: passe para o espaço, superioridade perto da bola); na base não há como medir, só a ficha.
 - 21/12: publicação no GitHub decidida (Felipe): fora ficam prints de aula/Simonetti (referencias/imagens), tratados da API e contratacoes_mercado.csv, notas de lesões/condições/observações/conferências e planilhas pessoais (.gitignore).
 - 21/12: Passo 13: exemplo da base sem nome (rotulo='Atacante da base (sub-20)', parceiros = 'companheiro'), mesmo cuidado da Copinha com menores. Fora do GitHub também: Passo 04 (saídas com dados do Simonetti), estilo_*.xlsx, metricas_jogadores.xlsx e ritmo_jogadores.* (abas de lesões/observações).
+
+## 21/12/2026: Power BI do scouting
+
+- Relatório do Power BI com 4 páginas: Gêmeos, Gêmeo lado a lado, Comparar dois jogadores e Relatório do jogador. Montado por arquivos (PBIP: modelo TMDL + páginas PBIR) com `scripts/powerbi_gerar.py`; tabelas em `powerbi/dados/` por `scripts/powerbi_dados.py`.
+- Alvos: 625 jogadores da Série A e B 2026 com 900+ min, 30 gêmeos cada (mesma busca do Passo 12). A página 3 aceita qualquer par de 2025-2026 (10,8 mil jogador-temporadas).
+- O radar e as curvas do Passo 12 vêm de um visual de Python. O Python que o Power BI usa não tem o `mplsoccer`, então o visual chama o ambiente `machine_learning` (`scripts/powerbi_figura.py`) e mostra a imagem. O Power BI pede "Habilitar visuais de script" ao abrir.
+- Erros no caminho: o visual de Python precisa do tipo `pythonVisual` (`scriptVisual` é o de R); as listas A e B da página 3 são tabelas soltas, então os escolhidos entram por medida (SELECTEDVALUE), não por coluna.
+- `powerbi/` fica fora do GitHub (dados da API); só os prints em `relatorios/imagens/powerbi_*`.
+

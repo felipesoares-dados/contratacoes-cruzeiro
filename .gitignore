@@ -36,3 +36,5 @@ relatorios/estilo_*.xlsx
 # 6) planilhas com abas de lesões, condições e observações (ritmo e métricas): só locais
 relatorios/metricas_jogadores.xlsx
 relatorios/ritmo_jogadores.*
+# 7) Power BI: dados da API e o projeto ficam locais; só os prints (relatorios/imagens/powerbi_*) vão para o GitHub
+powerbi/

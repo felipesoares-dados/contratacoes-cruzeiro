@@ -79,6 +79,23 @@ Sem coordenadas, o que a API-Football permite mostrar sem inventar dado: **onde 
 
 ![Exemplo da ferramenta](relatorios/imagens/gemeos_ferramenta_exemplo.png)
 
+### Power BI: gêmeos, comparação e relatório (só os prints)
+
+O mesmo conteúdo dos Passos 12 e 13 num relatório do Power BI, para explorar sem abrir notebook. O projeto (PBIP) e as tabelas ficam locais, porque usam os dados da API-Football; aqui vão só os prints e os scripts que montam tudo:
+`scripts/powerbi_dados.py` (tabelas em CSV, kernel `machine_learning`), `scripts/powerbi_gerar.py` (modelo TMDL + páginas PBIR) e `scripts/powerbi_figura.py` (o radar com as curvas do Passo 12, desenhado por um visual de Python).
+
+| Página | O que mostra |
+|---|---|
+| 1. Gêmeos | escolhe um jogador da Série A ou B 2026 (900+ min) e lista os 30 mais parecidos do mundo, com filtro por país e nível da liga; barras métrica a métrica |
+| 2. Gêmeo lado a lado | radar de percentis + curva de cada métrica na Série A, escolhido (azul) x gêmeo (laranja) |
+| 3. Comparar dois jogadores | quaisquer dois jogadores de 2025-2026 (900+ min), lado a lado no mesmo radar |
+| 4. Relatório do jogador | jogos, gols, quando participa, placar no momento do lance, parcerias e nota jogo a jogo |
+
+![Power BI: gêmeos](relatorios/imagens/powerbi_1_gemeos.png)
+![Power BI: gêmeo lado a lado](relatorios/imagens/powerbi_2_gemeo_lado_a_lado.png)
+![Power BI: comparar dois jogadores](relatorios/imagens/powerbi_3_comparar_dois_jogadores.png)
+![Power BI: relatório do jogador](relatorios/imagens/powerbi_4_relatorio_jogador.png)
+
 ## Método
 
 1. **Coleta** só de fontes que permitem: ogol (páginas públicas, respeitando o robots.txt e com pausa de 3 s) e API-Football (plano pago, uso próprio). Sofascore e Simonetti Stats servem apenas para **conferir** resultados, por prints, sem coleta automática.
@@ -102,6 +119,7 @@ Sem coordenadas, o que a API-Football permite mostrar sem inventar dado: **onde 
 ├── referencias/
 │   ├── 01_dicionario_de_dados.md
 │   └── diario_do_projeto.md  <- histórico de decisões, correções e pendências
+├── powerbi/                  <- projeto do Power BI e tabelas (local, fora do repositório; ver os prints no README)
 ├── relatorios/               <- tabelas e planilhas de resultado; imagens/ com as figuras do README
 └── scripts/                  <- coleta (ogol_*.py, api_football_*.py) e cálculo (calcular_*.py, estilo_*.py)
 ```
