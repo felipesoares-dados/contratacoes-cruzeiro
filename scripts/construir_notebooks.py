@@ -142,7 +142,7 @@ for k in ORDEM:
     x = d[d.Veredito == k]
     ax.scatter(x["Idade na chegada"], x["% dos minutos quando disponível"], s=80, c=CORES[k], label=f"{k} ({len(x)})", edgecolor="white")
     for _, l in x.iterrows():
-        ax.annotate(l.Jogador.split()[-1], (l["Idade na chegada"], l["% dos minutos quando disponível"]), fontsize=7, xytext=(4, 3), textcoords="offset points")
+        ax.annotate(l.Jogador, (l["Idade na chegada"], l["% dos minutos quando disponível"]), fontsize=7, xytext=(4, 3), textcoords="offset points")
 ax.yaxis.set_major_formatter(PercentFormatter(1))
 ax.set_xlabel("Idade na chegada (anos)"); ax.set_ylabel("% dos minutos possíveis quando disponível")
 ax.set_title("Idade na chegada e uso: cada ponto é um jogador"); ax.legend(title="Veredito")
