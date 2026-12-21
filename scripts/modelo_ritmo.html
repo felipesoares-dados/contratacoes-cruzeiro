@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritmo dos jogadores · Contratações do Cruzeiro</title>
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--ink:#17212e;--muted:#566578;--line:#e1e7ef;--grid:#e6ebf2;--bar:#cfd8e4;
+--c-min:#1f5fa8;--c-nota:#c2570c;--af:#8a97a8;--pr:#e0a526;--ql:#5a8fd8;--shadow:0 2px 10px rgba(23,33,46,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--ink:#e8edf3;--muted:#9fb0c3;--line:#2b3644;--grid:#2a3441;--bar:#3a4756;
+--c-min:#6aa8ee;--c-nota:#f08a43;--af:#7d8a9b;--pr:#e8b84a;--ql:#78a6e6;--shadow:0 2px 10px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topo{max-width:1280px;margin:0 auto;padding:28px 20px 8px}
+h1{margin:0 0 4px;font-size:26px}
+.sub-t{color:var(--muted);margin:0 0 16px}
+.painel{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:14px}
+.painel h2{margin:0 0 6px;font-size:16px}
+.painel ul{margin:6px 0 0;padding-left:20px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+.legenda span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:24px;height:10px;border-radius:3px}
+.controles{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 4px}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit}
+#cont{color:var(--muted);font-size:13px}
+#grade{max-width:1280px;margin:0 auto;padding:6px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px 14px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3{margin:0;font-size:19px}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.v0{background:#e3f4e8;color:#17653a;border-color:#bfe3cb}.v1{background:#fdf1d4;color:#7a5a05;border-color:#f0dca0}
+.v2{background:#fbe1e1;color:#8c2323;border-color:#f0bcbc}.v3,.v4{background:#eceff4;color:#46566a;border-color:#d5dbe4}
+@media (prefers-color-scheme:dark){.v0{background:#173a26;color:#9fdcb4;border-color:#285a3b}.v1{background:#40340f;color:#f0d88a;border-color:#6a5a1c}
+.v2{background:#431b1b;color:#f0aaaa;border-color:#6d2c2c}.v3,.v4{background:#262f3b;color:#b9c6d6;border-color:#3a4656}}
+.meta{color:var(--muted);font-size:13px;margin:2px 0 8px}
+.tend{display:inline-block;font-weight:600;font-size:14px;padding:4px 12px;border-radius:12px;margin-bottom:6px}
+.tend small{font-weight:400;color:var(--muted);margin-left:6px}
+.t-up{background:#e3f4e8;color:#17653a}.t-down{background:#fbe1e1;color:#8c2323}.t-ok{background:#e8eef8;color:#2a4a7c}.t-na{background:#eceff4;color:#46566a}
+@media (prefers-color-scheme:dark){.t-up{background:#173a26;color:#9fdcb4}.t-down{background:#431b1b;color:#f0aaaa}.t-ok{background:#1f2c44;color:#a9c4f0}.t-na{background:#262f3b;color:#b9c6d6}}
+.texto{margin:2px 0 8px;font-size:14px}
+.gt{font-size:12px;color:var(--muted);margin:6px 0 0}
+svg.g{width:100%;height:auto;display:block}
+svg text{font-family:inherit;fill:var(--muted)}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--muted)}
+details li{margin:4px 0}
+.b-af{fill:url(#h-af)}.b-pr{fill:var(--pr);opacity:.28}.b-ql{fill:var(--ql);opacity:.22}
+.vazio{padding:30px;color:var(--muted);text-align:center;grid-column:1/-1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="h-af" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#8a97a8" opacity=".12"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a97a8" stroke-width="2" opacity=".55"/></pattern>
+</defs></svg>
+<div class="topo">
+<h1>Ritmo dos jogadores</h1>
+<p class="sub-t">Contratações do Cruzeiro desde 29/04/2024 · cada jogador comparado com ele mesmo · dados do ogol.com.br em 17/12/2026</p>
+<div class="painel">
+<h2>Como ler</h2>
+<ul>
+<li><b>Ritmo</b> é o % dos minutos possíveis nos últimos 10 jogos disponíveis. O <b>habitual</b> é a média dos jogos disponíveis antes desses 10. Diferença de 15 pontos percentuais ou mais = acima ou abaixo do próprio ritmo.</li>
+<li>Jogos de <b>afastamento conhecido</b> (lesão confirmada, disciplina) saem da conta. Quem tem menos de 20 jogos disponíveis fica em "Poucos jogos".</li>
+<li>As <b>faixas</b> mostram observações: o que aconteceu naquele período, para explicar a curva. Passe o mouse nos jogos e nas faixas para ver os detalhes.</li>
+</ul>
+</div>
+<div class="painel"><div class="legenda" id="leg"></div></div>
+<div class="controles">
+<label>Veredito <select id="fv"></select></label>
+<label>Tendência <select id="ft"></select></label>
+<label>Ordenar por <select id="fo"><option value="ver">Veredito e nome</option><option value="nome">Nome</option><option value="dif">Maior queda primeiro</option><option value="dif2">Maior alta primeiro</option></select></label>
+<span id="cont"></span>
+</div>
+</div>
+<main id="grade"></main>
+<script>
+const D=__DADOS__;
+const ORD={"Sucesso":0,"Meio-termo":1,"Fracasso":2,"Ainda cedo":3,"Sem veredito":4};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fd=d=>{const p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0].slice(2)};
+const short=t=>{if(t==="Artur Jorge")return"A. Jorge";const p=t.split(" ");return p.length>1?p[p.length-1]:t};
+$("#leg").innerHTML=[
+ `<span><i class="sw" style="background:var(--c-min)"></i>Ritmo: % dos minutos (média de 10 jogos)</span>`,
+ `<span><i class="sw" style="background:var(--bar)"></i>Minutos em cada jogo</span>`,
+ `<span><i class="sw" style="background:var(--c-nota)"></i>Nota média (10 jogos)</span>`,
+ `<span><i class="sw" style="background:var(--c-nota);opacity:.4;height:6px;width:6px;border-radius:50%"></i>Nota de cada jogo</span>`,
+ `<span><svg width="24" height="10"><rect width="24" height="10" fill="url(#h-af)"/></svg>Afastamento conhecido (fora da conta)</span>`,
+ `<span><i class="sw" style="background:var(--pr);opacity:.5"></i>Jogou com o problema declarado</span>`,
+ `<span><i class="sw" style="background:var(--ql);opacity:.45"></i>Observação qualitativa</span>`,
+ `<span><i class="sw" style="border-left:2px dashed var(--muted);width:2px;height:12px;border-radius:0"></i>Troca de técnico</span>`].join("");
+
+function grafico(c,tipo){
+ const W=460,H=tipo==="m"?150:128,ml=36,mr=8,mt=16,mb=20,iw=W-ml-mr,ih=H-mt-mb,n=c.n,cw=iw/n,X=i=>ml+(i-.5)*cw;
+ let y,ticks,fmt;
+ if(tipo==="m"){y=v=>mt+ih*(1-Math.min(1,Math.max(0,v)));ticks=[0,.5,1];fmt=v=>Math.round(v*100)+"%"}
+ else{const lo=5.5,hi=8.5;y=v=>mt+ih*(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo));ticks=[6,7,8];fmt=v=>v.toFixed(1)}
+ let s=`<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tipo==="m"?"Ritmo de minutos":"Nota"} de ${esc(c.nome)}">`;
+ for(const m of c.marcas){const x0=ml+(m.a-1)*cw,w=(m.b-m.a+1)*cw;s+=`<rect class="b-${m.cl}" x="${x0.toFixed(1)}" y="${mt}" width="${w.toFixed(1)}" height="${ih}"><title>${esc(m.t)}</title></rect>`}
+ for(const t of ticks){const yy=y(t);s+=`<line x1="${ml}" x2="${W-mr}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${ml-5}" y="${yy+3}" font-size="10" text-anchor="end">${fmt(t)}</text>`}
+ if(tipo==="m"){for(const g of c.s){if(g.a){const h=Math.min(1,g.m/90)*ih;s+=`<rect x="${(X(g.i)-Math.max(.6,cw/2-.5)).toFixed(1)}" y="${(mt+ih-h).toFixed(1)}" width="${Math.max(1.2,cw-1).toFixed(1)}" height="${h.toFixed(1)}" fill="var(--bar)" rx="1"/>`}}}
+ for(let k=0;k<c.tec.length;k++){const t=c.tec[k],ini=t.i,fim=k+1<c.tec.length?c.tec[k+1].i-1:n,xx=ml+(ini-1)*cw;
+  if(ini>1)s+=`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${mt-2}" y2="${mt+ih}" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".8"/>`;
+  const wd=(fim-ini+1)*cw;if(wd>=34){s+=`<text x="${(xx+wd/2).toFixed(1)}" y="${mt-5}" font-size="9" text-anchor="middle">${esc(short(t.t))}</text>`}}
+ const key=tipo==="m"?"rm":"rn",cor=tipo==="m"?"var(--c-min)":"var(--c-nota)";
+ if(tipo==="n"){for(const g of c.s){if(g.nt!=null)s+=`<circle cx="${X(g.i).toFixed(1)}" cy="${y(g.nt).toFixed(1)}" r="2" fill="var(--c-nota)" opacity=".35"/>`}}
+ let d="",prev=false;for(const g of c.s){const v=g[key];if(v==null){prev=false;continue}d+=(prev?"L":"M")+X(g.i).toFixed(1)+" "+y(v).toFixed(1)+" ";prev=true}
+ if(d)s+=`<path d="${d}" fill="none" stroke="${cor}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ for(const g of c.s){
+  let tx=`Jogo ${g.i} · ${fd(g.d)} vs ${g.adv}\n${g.tec}\n`;
+  tx+=g.a?`${Math.round(g.m)} min · ${g.t?"titular":"reserva"}${g.nt!=null?" · nota "+g.nt.toFixed(1):""}`:g.af?"afastamento conhecido":g.b?"no banco, não entrou":"fora do banco";
+  if(g.pr)tx+="\njogou com problema declarado";
+  if(g.rm!=null)tx+=`\nRitmo (10 jogos): ${Math.round(g.rm*100)}% dos minutos`;
+  if(g.rn!=null)tx+=` · nota ${g.rn.toFixed(2)}`;
+  s+=`<rect x="${(ml+(g.i-1)*cw).toFixed(1)}" y="${mt}" width="${cw.toFixed(1)}" height="${ih}" fill="transparent"><title>${esc(tx)}</title></rect>`}
+ s+=`<text x="${ml}" y="${H-5}" font-size="10">${fd(c.s[0].d)}</text><text x="${W-mr}" y="${H-5}" font-size="10" text-anchor="end">${fd(c.s[c.s.length-1].d)}</text></svg>`;
+ return s}
+
+function carta(c){
+ const v=ORD[c.ver]!=null?ORD[c.ver]:4;
+ const cl=c.tend.startsWith("Acima")?"t-up":c.tend.startsWith("Abaixo")?"t-down":c.tend.startsWith("No próprio")?"t-ok":"t-na";
+ const obs=c.obs.length?`<details><summary>Observações (${c.obs.length})</summary><ul>${c.obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></details>`:"";
+ const graf=c.s.length?`<p class="gt">% dos minutos possíveis (jogos disponíveis)</p>${grafico(c,"m")}<p class="gt">Nota do ogol</p>${grafico(c,"n")}`:`<p class="texto">Sem jogos na janela.</p>`;
+ return `<article class="card" data-v="${esc(c.ver)}" data-t="${esc(c.tend)}"><header><h3>${esc(c.nome)}</h3><span class="tag v${v}">${esc(c.ver)}</span></header>
+ <div class="meta">${esc(c.pos)} · ${c.n} jogos do time na janela · ${c.no_clube?"no clube":"saiu do clube"}</div>
+ <div class="tend ${cl}">${c.simb} ${esc(c.tend)}${c.nota_sinal?`<small>${esc(c.nota_sinal)}</small>`:""}</div>
+ <p class="texto">${esc(c.texto)}</p>${graf}${obs}</article>`}
+
+function opts(sel,vals,todos){$(sel).innerHTML=`<option value="">${todos}</option>`+vals.map(x=>`<option>${esc(x)}</option>`).join("")}
+opts("#fv",[...new Set(D.map(c=>c.ver))].sort((a,b)=>(ORD[a]??9)-(ORD[b]??9)),"Todos");
+opts("#ft",[...new Set(D.map(c=>c.tend))],"Todas");
+function render(){
+ const fv=$("#fv").value,ft=$("#ft").value,fo=$("#fo").value;
+ let l=D.filter(c=>(!fv||c.ver===fv)&&(!ft||c.tend===ft));
+ const dif=c=>c.dif==null?(fo==="dif"?1e9:-1e9):c.dif;
+ l.sort((a,b)=>fo==="nome"?a.nome.localeCompare(b.nome,"pt"):fo==="dif"?dif(a)-dif(b):fo==="dif2"?dif(b)-dif(a):((ORD[a.ver]??9)-(ORD[b.ver]??9))||a.nome.localeCompare(b.nome,"pt"));
+ $("#grade").innerHTML=l.length?l.map(carta).join(""):`<div class="vazio">Nenhum jogador com esse filtro.</div>`;
+ $("#cont").textContent=l.length+" de "+D.length+" jogadores"}
+for(const id of ["#fv","#ft","#fo"])$(id).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

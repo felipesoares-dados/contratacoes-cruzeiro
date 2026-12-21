@@ -1,0 +1,11 @@
+﻿ranking;jogador;time;liga;país;temporada;posição;idade;minutos;parecido (%);nota (percentil Série A);nível da liga ajustado;maiores diferenças (gêmeo x jogador)
+1;Guilherme Lopes;Atletico Goianiense;Serie B;Brazil;2026;Lateral-esquerdo;24,8;3195;83,0;1,0;sim;− desarmes (posse), − faltas sofridas, − % duelos ganhos
+2;Marin Petkov;Al Taawon;Pro League;Saudi-Arabia;2025;Lateral-esquerdo;23,2;1154;79,0;9,0;sim;+ gols, + faltas sofridas, + foi driblado
+3;Facundo Zabala;Independiente;Liga Profesional Argentina;Argentina;2026;Lateral-esquerdo;28,0;2110;78,0;34,0;sim;+ passes, + foi driblado, − assistências
+4;Iago Borduchi;Sao Paulo;Serie A;Brazil;2026;Lateral-esquerdo;29,7;1176;78,0;5,0;sim;+ passes, − % drible certo, − interceptações (posse)
+5;Patrick Brey;Botafogo SP;Serie B;Brazil;2026;Lateral-esquerdo;29,5;2830;78,0;1,0;sim;− % passe certo, + gols, + faltas sofridas
+6;Ayrthon Quintana;Club Deportivo Los Chankas;Primera División;Peru;2026;Lateral-esquerdo;25,8;1673;78,0;3,0;não;− % passe certo, − interceptações (posse), − desarmes (posse)
+7;Dmitri Skopintsev;Dynamo;Premier League;Russia;2025;Lateral-esquerdo;29,8;1485;77,0;7,0;não;− faltas cometidas, + foi driblado, − % drible certo
+8;Alfonso Pedraza;Villarreal;La Liga;Spain;2025;Lateral-esquerdo;30,7;1690;77,0;50,0;sim;+ foi driblado, + nota, − duelos
+9;Sasha Marcich;Lanus;Liga Profesional Argentina;Argentina;2026;Lateral-esquerdo;28,6;2889;77,0;36,0;sim;+ foi driblado, − duelos, − interceptações (posse)
+10;Jamar Ricketts;San Jose Earthquakes;Major League Soccer;USA;2026;Lateral-esquerdo;25,2;2260;76,0;23,0;não;− chutes, + faltas sofridas, + foi driblado

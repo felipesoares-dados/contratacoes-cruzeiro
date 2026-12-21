@@ -1,0 +1,11 @@
+﻿ranking;jogador;time;liga;país;temporada;posição;idade;minutos;parecido (%);nota (percentil Série A);nível da liga ajustado;maiores diferenças (gêmeo x jogador)
+1;Lucas Evangelista;Palmeiras;Serie A;Brazil;2026;Volante;31,9;1300;87,0;78,0;sim;− dribles tentados, − % duelos ganhos
+2;John Buckley;Al Kholood;Pro League;Saudi-Arabia;2025;Volante;27,2;2702;83,0;87,0;sim;− % passe certo, + desarmes (posse), + interceptações (posse)
+3;Daniel Pereira;Austin;Major League Soccer;USA;2025;Volante;26,4;2259;82,0;87,0;não;+ faltas cometidas, − chutes, + gols
+4;Nicolò Fagioli;Fiorentina;Serie A;Italy;2025;Volante;25,8;2564;82,0;98,0;sim;− duelos, + nota, + passes decisivos
+5;Dave Kwakman;AZ Alkmaar;Eredivisie;Netherlands;2026;Volante;22,4;1202;81,0;53,0;sim;+ desarmes (posse), − bloqueios, − faltas cometidas
+6;Sergio Vásquez;Orense SC;Liga Pro;Ecuador;2026;Volante;23,0;2271;81,0;54,0;sim;+ gols, − % passe certo, + duelos
+7;Rodrigo de Paul;Inter Miami;Major League Soccer;USA;2025;Volante;32,6;1447;81,0;83,0;não;− bloqueios, − duelos, + faltas cometidas
+8;Diogo Nascimento;Olympiakos Piraeus;Super League 1;Greece;2025;Volante;24,1;984;81,0;88,0;não;+ desarmes (posse), + gols, + % drible certo
+9;Ondrej Duda;Al-Ettifaq;Pro League;Saudi-Arabia;2026;Volante;32,0;1139;80,0;80,0;sim;− bloqueios, + % drible certo, − passes decisivos
+10;Matias Galarza;Talleres Cordoba;Liga Profesional Argentina;Argentina;2026;Volante;24,8;2658;80,0;90,0;sim;+ desarmes (posse), + interceptações (posse), − bloqueios

@@ -1,0 +1,35 @@
+﻿Jogador;Tipo;Chegada;Situação;Valor pago (M €);Valor de mercado na chegada (M €);Data desse valor;Pago ÷ valor de mercado na chegada;Último valor no Cruzeiro (M €);Último valor, qualquer clube (M €);Data do último valor;Pico no Cruzeiro (M €);Valorização no Cruzeiro (%);Preço de venda (M €);Resultado (M €);Tipo de resultado
+Cássio;Livre;2024-05-21;No clube;;0,4;2024-07-12;;0,25;0,25;2026-05-23;0,4;-0,375;;0,25;Não realizado (valor de mercado − pago)
+Kaio Jorge;Compra;2024-06-06;No clube;7,2;4,0;2024-06-28;1,8;24,0;24,0;2026-05-20;25,0;5,0;;16,8;Não realizado (valor de mercado − pago)
+Lautaro Díaz;Compra;2024-06-11;Emprestado a outro clube;2,7;1,4;2024-12-08;1,9285714285714288;1,4;1,5;2025-06-09;1,4;0,0;;-1,3000000000000003;Não realizado (valor de mercado − pago)
+Jonathan Jesus;Compra;2024-06-15;No clube;1,43;0,3;2024-11-27;4,766666666666667;8,5;8,5;2026-05-29;8,5;27,333333333333336;;7,07;Não realizado (valor de mercado − pago)
+Walace Souza;Compra;2024-06-24;Saiu (saída não registrada no ogol);8,0;6,0;2024-06-28;1,3333333333333333;2,5;2,5;2026-05-15;6,0;-0,5833333333333333;;;Sem como calcular
+Matheus Henrique;Compra;2024-06-25;No clube;8,5;9,0;2024-06-28;0,9444444444444444;4,5;4,5;2026-05-29;9,0;-0,5;;-4,0;Não realizado (valor de mercado − pago)
+Fabrizio Peralta;Compra;2024-06-27;Emprestado a outro clube;3,0;2,0;2024-07-12;1,5;2,0;0,85;2024-11-25;2,0;0,0;;-1,0;Não realizado (valor de mercado − pago)
+Christian;Compra;2024-10-16;Vendido;4,0;8,5;2025-06-14;0,47058823529411764;12,0;12,0;2026-05-29;12,0;0,41176470588235303;9,6;5,6;Realizado (venda − pago)
+Rodriguinho;Compra;2024-12-17;Emprestado a outro clube;;;;;;0,6;;;;;;Sem como calcular
+Dudu;Livre;2024-12-23;Saiu sem valor registrado;;3,0;;;;0,8;;;-0,7333333333333334;;;Sem como calcular
+Yannick Bolasie;Livre;2024-12-27;Saiu sem valor registrado;;0,25;2025-06-11;;0,2;0,15;2025-11-30;0,25;-0,19999999999999996;;;Sem como calcular
+Gabriel Barbosa;Livre;2025-01-01;Emprestado a outro clube;;6,0;2025-06-13;;4,0;3,0;2025-12-09;6,0;-0,33333333333333337;;;Sem como calcular
+Eduardo;Livre;2025-01-02;Saiu sem valor registrado;;0,75;2025-06-18;;0,7;0,6;2025-12-17;0,75;-0,06666666666666676;;;Sem como calcular
+Fagner;Empréstimo;2025-01-03;Emprestado ao Cruzeiro;;0,3;2025-06-21;;0,2;0,2;2026-05-27;0,3;-0,33333333333333326;;;Sem como calcular
+Marquinhos;Compra;2025-01-04;No clube;3,0;5,5;2025-06-19;0,5454545454545454;2,5;2,5;2026-05-20;5,5;-0,5454545454545454;;-0,5;Não realizado (valor de mercado − pago)
+Fabrício Bruno;Compra;2025-01-10;No clube;7,0;7,5;2025-05-28;0,9333333333333333;12,0;12,0;2026-05-25;12,0;0,6000000000000001;;5,0;Não realizado (valor de mercado − pago)
+Mateo Gamarra;Empréstimo;2025-02-15;Saiu (saída não registrada no ogol);;1,9;2025-06-03;;1,9;1,9;2025-11-27;1,9;0,0;;;Sem como calcular
+Wanderson;Compra;2025-02-28;No clube;2,0;5,0;2025-06-14;0,4;3,0;3,0;2026-05-30;5,0;-0,4;;1,0;Não realizado (valor de mercado − pago)
+Luis Sinisterra;Empréstimo;2025-08-22;Emprestado ao Cruzeiro;2,5;13,0;2025-12-18;0,19230769230769232;11,0;11,0;2026-05-15;13,0;-0,15384615384615385;;;Sem como calcular
+Ryan Guilherme;Compra;2025-08-25;Vendido;1,4;;;;;0,7;;;;2,5;1,1;Realizado (venda − pago)
+Kauã Moraes;Compra;2025-09-02;No clube;1,6;3,0;2026-11-11;0,5333333333333333;3,0;3,0;2026-11-11;3,0;0,0;;1,4;Não realizado (valor de mercado − pago)
+Keny Arroyo;Compra;2025-09-02;No clube;8,0;9,5;2025-12-09;0,8421052631578947;12,0;12,0;2026-11-10;12,0;0,26315789473684204;;4,0;Não realizado (valor de mercado − pago)
+Neyser Villareal;Compra;2025-12-01;No clube;;4,0;2026-05-23;;4,0;4,0;2026-05-23;4,0;0,0;;4,0;Não realizado (valor de mercado − pago)
+Matheus Cunha;Livre;2025-12-21;Emprestado a outro clube;;3,0;2026-05-25;;3,0;3,0;2026-05-25;3,0;0,0;;;Sem como calcular
+Chico da Costa;Compra;2026-01-09;Emprestado a outro clube;0,85;1,2;2026-05-20;0,7083333333333334;1,2;1,2;2026-05-20;1,2;0,0;;0,35;Não realizado (valor de mercado − pago)
+Gerson;Compra;2026-01-10;No clube;27,0;18,0;2026-01-11;1,5;18,0;18,0;2026-05-26;19,0;0,0;;-9,0;Não realizado (valor de mercado − pago)
+Bruno Rodrigues;Empréstimo;2026-02-18;Emprestado ao Cruzeiro;;1,2;2026-05-31;;1,2;1,2;2026-05-31;1,2;0,0;;;Sem como calcular
+Gabriel Rojas;Compra;2026-06-18;No clube;5,2;4,0;;1,3;;4,0;;;0,0;;-1,2000000000000002;Não realizado (valor de mercado de outro clube − pago)
+Gabriel Pec;Compra;2026-07-06;No clube;13,59;7,0;;1,9414285714285715;;7,0;;;0,0;;-6,59;Não realizado (valor de mercado de outro clube − pago)
+Zé Lucas;Compra;2026-07-25;No clube;4,4;7,5;;0,5866666666666667;;7,5;;;0,0;;3,0999999999999996;Não realizado (valor de mercado de outro clube − pago)
+Luciano Rodríguez;Empréstimo;2026-08-03;Emprestado a outro clube;;10,0;;;;10,0;;;0,0;;;Sem como calcular
+Wesley;Empréstimo;2026-08-03;Emprestado ao Cruzeiro;;5,0;;;;5,0;;;0,0;;;Sem como calcular
+João Costa;Empréstimo;2026-08-06;Emprestado ao Cruzeiro;;2,5;;;;2,5;;;0,0;;;Sem como calcular
+Matías Viña;Empréstimo;2026-09-11;Emprestado ao Cruzeiro;;3,5;;;;3,5;;;0,0;;;Sem como calcular

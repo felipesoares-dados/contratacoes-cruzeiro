@@ -1,0 +1,38 @@
+# Dados coletados ficam fora do repositório público: ogol (páginas de terceiros), API-Football (licença de uso próprio)
+dados/brutos/
+dados/api_football/
+# Transcrições de prints do Simonetti Stats: só para conferência, não se republica
+dados/manuais/simonetti_*.csv
+# Logs e caches
+*.log
+log_*.txt
+*_cache.jsonl
+__pycache__/
+.ipynb_checkpoints/
+# Chaves nunca entram aqui (ficam em C:\Users\...\Futebol-senhas)
+*.env
+*senha*
+*chave*
+# Decisão de 21/12/2026 (Felipe): fora do GitHub
+# 1) prints de aula (material do curso) e prints do Simonetti
+referencias/imagens/
+# 2) tabelas tratadas da API-Football (cópia grande da base, que não se republica)
+dados/tratados/
+relatorios/contratacoes_mercado.csv
+# 3) notas de trabalho, lesões e condições (saúde) e conferências
+dados/manuais/condicoes_adversas.csv
+dados/manuais/lesoes_imprensa.csv
+dados/manuais/observacoes_qualitativas.csv
+dados/manuais/conferencia_status.csv
+dados/manuais/para_conferir.csv
+dados/manuais/alvos_futuros.csv
+relatorios/observacoes_conferidas.*
+# 4) planilhas pessoais
+relatorios/conferencia_felipe.xlsx
+relatorios/alvos_futuros.xlsx
+# 5) Passo 04 e planilhas de estilo: as saídas mostram dados transcritos de prints do Simonetti Stats (só conferência, não se publica)
+notebooks/Passo_04_estilo_do_artur_jorge.ipynb
+relatorios/estilo_*.xlsx
+# 6) planilhas com abas de lesões, condições e observações (ritmo e métricas): só locais
+relatorios/metricas_jogadores.xlsx
+relatorios/ritmo_jogadores.*
