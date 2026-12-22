@@ -5,7 +5,8 @@ Etapas (cada uma conta o que mexeu, salvo em referencias/api_perfis_tratamento.c
   2. duplicados (mesma partida, mesmo jogador): fica a linha com mais minutos;
   3. contagens vazias = 0 (a API só grava o que aconteceu); nota 0 vira vazio (não é nota, é falta de nota);
   4. função tática pelo grid da escalação (linha:coluna) e pela formação que o próprio grid desenha;
-  5. soma por jogador + liga + temporada; por 90; desarmes e interceptações ajustados pela posse do time (PAdj).
+  5. jogos em que a API não mediu uma métrica ficam sem dado nela, não com zero (scripts/api_medidas.py);
+  6. soma por jogador + liga + temporada; por 90; desarmes e interceptações ajustados pela posse do time (PAdj).
 
 Saída: dados/tratados/api_perfis_temporada.parquet (1 linha por jogador, liga e temporada).
 Uso: python -X utf8 scripts/api_perfis.py
@@ -16,6 +17,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from api_medidas import PCT, VOLUME, medidas
 
 PASTA = Path(__file__).resolve().parent.parent
 API = PASTA / "dados" / "api_football"
@@ -131,6 +134,13 @@ def main() -> None:
     a["duelos_ganhos_pct"] = 100 * a.duelos_ganhos / a.duelos.replace(0, np.nan)
     a["dribles_certos_pct"] = 100 * a.dribles_certos / a.dribles_tentados.replace(0, np.nan)
     a["nota"] = a.nota_x_min / a.min_nota.replace(0, np.nan)
+    # jogos em que a API não mediu a métrica não contam como zero; com menos da metade dos minutos medidos, a métrica fica vazia
+    md = a[["player_id", "liga_id", "temporada"]].merge(medidas(API), on=["player_id", "liga_id", "temporada"], how="left", validate="one_to_one")
+    for m in [*VOLUME, *PCT]:
+        v = md[m].to_numpy(dtype=float) * (fator.to_numpy(dtype=float) if m.endswith("_padj") else 1)
+        medido = md[f"min_{m}" if m in PCT else f"w_{m}"].to_numpy(dtype=float) >= 0.5 * a.minutos.to_numpy(dtype=float)
+        reg.append((f"{m}: jogador-temporadas sem medição suficiente (vira vazio)", int((~medido).sum())))
+        a[m] = np.where(medido, v, np.nan)
     a = a.drop(columns=["min_posse", "min_com_posse", "min_nota", "nota_x_min"])
 
     jt = pd.read_parquet(API / "jogadores_temporada.parquet")[["id", "nascimento", "nationality", "height"]]

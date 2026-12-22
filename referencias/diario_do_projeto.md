@@ -367,3 +367,12 @@ Segundo case: modelo da base multi-clube (Brasileiro sub-20). Contratações do 
 - Erros no caminho: o visual de Python precisa do tipo `pythonVisual` (`scriptVisual` é o de R); as listas A e B da página 3 são tabelas soltas, então os escolhidos entram por medida (SELECTEDVALUE), não por coluna.
 - `powerbi/` fica fora do GitHub (dados da API); só os prints em `relatorios/imagens/powerbi_*`.
 
+
+## 22/12/2026: comparador por jogador e correção da lacuna da API
+
+- **Comparador (Passo 14 e página 3 do Power BI):** cada jogador aparece uma vez, com todas as temporadas de liga de 2018 a 2026 somadas; o filtro de temporada é opcional e separado para cada um. Base: `scripts/montar_base_jogadores.py`.
+- **Erro encontrado:** na Série A a API não tem passes certos antes de setembro de 2020 nem duelos de agosto a dezembro de 2019. O campo vazio virava zero e puxava a régua para baixo (a % de passes certos saía uns 11 pontos alta).
+- **Correção na origem** (`scripts/api_medidas.py`): se ninguém em campo tem a métrica naquele jogo, o jogo não conta para ela; com menos de 50% dos minutos medidos, a métrica fica vazia.
+- **Refeito com a base corrigida:** perfis, nível das ligas (9 de 17 métricas com desconto; desarmes saiu), gêmeos, encaixe de estilo, Passos 08 a 12 e 14, e as tabelas do Power BI.
+- **O que mudou nas conclusões:** lateral-esquerdo (36% → 41%) e zagueiro (37% → 41%) passam a "sem padrão claro"; a mediana dos jogadores do Cruzeiro vai de 38,5% para 34%; Lorenzo de 91º para 84º de 134. Continuam: lateral-direito com padrão claro (12%) e Vitinho em 4º de 151. No Passo 11, AUC igual.
+- A régua é a Série A de 2018 a 2026; os textos diziam 2022 a 2026.

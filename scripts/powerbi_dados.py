@@ -19,6 +19,7 @@ import pandas as pd
 
 PASTA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PASTA / "notebooks"))
+from src import comparar as cp                     # noqa: E402
 from src import gemeos as gm                       # noqa: E402
 from src import relatorio_sem_eventos as rse       # noqa: E402
 
@@ -64,19 +65,17 @@ def tabelas_gemeos(base, a):
     return pd.DataFrame(pares), pd.DataFrame(comp)
 
 
-def tabelas_comparar(base):
-    """Duas listas iguais e soltas (A e B) para a página 'Comparar dois jogadores': qualquer jogador de 2025-2026 com 900+ min."""
-    c = base[base.temporada.isin([2025, 2026]) & (base.minutos >= 900)].copy()
-    for k in ("jogador", "time", "liga"):
-        c[k] = c[k].astype(str)
-    rot = c.jogador + " | " + c.time + " | " + c.liga + " " + c.temporada.astype(str)
-    rot = rot.where(~rot.duplicated(keep=False), rot + " #" + c.index.astype(str))
-    c = c.assign(rotulo=rot).sort_values("minutos", ascending=False)
-    out = {}
-    for lado in ("A", "B"):
-        out[lado] = pd.DataFrame({f"Jogador {lado}": c.rotulo, f"idx_{lado.lower()}": c.index, f"Posição {lado}": c.posicao.astype(str),
-                                  f"País {lado}": c.pais.astype(str), f"Temporada {lado}": c.temporada})
-    return out
+def tabelas_comparar():
+    """Duas listas iguais e soltas (A e B) para a página 'Comparar dois jogadores': uma linha por jogador e temporada.
+    O filtro de jogador mostra cada um uma vez; o de temporada é opcional (sem filtro = tudo somado)."""
+    temps = cp.carregar_temporadas()
+    jog = cp.jogadores(temps)
+    rot = jog.jogador.astype(str) + " | " + jog.clubes
+    rot = rot.where(~rot.str.lower().duplicated(keep=False), rot + " #" + jog.index.astype(str))
+    c = temps[["player_id", "temporada"]].drop_duplicates().sort_values(["player_id", "temporada"])
+    c["rotulo"] = c.player_id.map(rot)
+    return {lado: c.rename(columns={"rotulo": f"Jogador {lado}", "player_id": f"id_{lado.lower()}", "temporada": f"Temporada {lado}"})[
+        [f"Jogador {lado}", f"id_{lado.lower()}", f"Temporada {lado}"]] for lado in ("A", "B")}
 
 
 def tabelas_relatorio(a):
@@ -126,7 +125,7 @@ def main():
                    **{"Nota (percentil Série A)": a.pa_nota.round(0)})[
         ["player_id", "Jogador", "Time", "Liga", "Posição", "Idade", "Minutos", "Nota (percentil Série A)"]]
     salvar(sel, "jogadores")
-    for lado, t in tabelas_comparar(base).items():
+    for lado, t in tabelas_comparar().items():
         salvar(t, f"comparar_{lado.lower()}")
     if "--so-comparar" in sys.argv:
         return

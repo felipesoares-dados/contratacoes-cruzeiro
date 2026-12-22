@@ -29,16 +29,20 @@ h20 = lambda s: hashlib.md5(s.encode()).hexdigest()[:20]
 AZUL, LARANJA = "#1F5FBF", "#E8710A"
 VERMELHO, CINZA, VERDE = "#D93025", "#9AA0A6", "#188038"
 PADRAO = "Kaio Jorge (Cruzeiro)"
+_ab = pd.read_csv(DADOS / "comparar_a.csv", sep=";", encoding="utf-8-sig").drop_duplicates("id_a").set_index("id_a")["Jogador A"]
+ROTULO_A, ROTULO_B = _ab[10008], _ab[10174]              # página 3 abre com Kaio Jorge x Gabriel Barbosa
 
 # ------------------------------------------------------------------ modelo (TMDL)
-INTEIRAS = {"idx_alvo", "idx_gemeo", "idx_a", "idx_b", "Temporada A", "Temporada B", "player_id", "Ranking", "Temporada", "OrdemMétrica", "OrdemFaixa", "OrdemPlacar", "Gols", "Assistências", "Minutos em campo"}
+INTEIRAS = {"idx_alvo", "idx_gemeo", "id_a", "id_b", "Temporada A", "Temporada B", "player_id", "Ranking", "Temporada", "OrdemMétrica", "OrdemFaixa", "OrdemPlacar", "Gols", "Assistências", "Minutos em campo"}
 DECIMAIS = {"Idade", "Minutos", "Nota", "Parecido %", "Nota (percentil Série A)", "Escolhido", "Gêmeo@comparacao"}
 DATAS = {"Data"}
 FORMATOS = {"Idade": "0.0", "Minutos": "#,0", "Parecido %": "0", "Nota (percentil Série A)": "0", "Nota": "0.00", "Escolhido": "0", "Gêmeo@comparacao": "0"}
 ORDENAR = {("comparacao", "Métrica"): "OrdemMétrica", ("faixas", "Faixa"): "OrdemFaixa", ("placar", "Placar"): "OrdemPlacar"}
-OCULTAS = {"idx_alvo", "idx_gemeo", "idx_a", "idx_b", "player_id", "OrdemMétrica", "OrdemFaixa", "OrdemPlacar", "Par"}
+OCULTAS = {"idx_alvo", "idx_gemeo", "id_a", "id_b", "player_id", "OrdemMétrica", "OrdemFaixa", "OrdemPlacar", "Par"}
 MEDIDAS = {
-    "comparar_a": [("Escolhido A", "SELECTEDVALUE(comparar_a[idx_a])", "0"), ("Escolhido B", "SELECTEDVALUE(comparar_b[idx_b])", "0")],
+    "comparar_a": [("Escolhido A", "SELECTEDVALUE(comparar_a[id_a])", "0"), ("Escolhido B", "SELECTEDVALUE(comparar_b[id_b])", "0"),
+                   ("Filtro A", 'IF(ISFILTERED(comparar_a[Temporada A]), CONCATENATEX(VALUES(comparar_a[Temporada A]), comparar_a[Temporada A], ","), "todas")', None),
+                   ("Filtro B", 'IF(ISFILTERED(comparar_b[Temporada B]), CONCATENATEX(VALUES(comparar_b[Temporada B]), comparar_b[Temporada B], ","), "todas")', None)],
     "jogadores": [
         ("Time do escolhido", "SELECTEDVALUE ( jogadores[Time], \"escolha um jogador\" )", None),
         ("Posição do escolhido", "SELECTEDVALUE ( jogadores[Posição], \"-\" )", None),
@@ -206,13 +210,17 @@ def condicao(ent, c, valores):
                                             "Values": [[{"Literal": {"Value": "'" + v.replace("'", "''") + "'"}}] for v in valores]}}}]}
 
 
-def segmentacao(ent, c, nome=None, unico=False, padrao=None):
+def segmentacao(ent, c, nome=None, unico=False, padrao=None, varios=False, busca=False):
     o = {"data": [{"properties": {"mode": s("Dropdown")}}], "header": [{"properties": {"textSize": lit("12D")}}],
          "items": [{"properties": {"textSize": lit("12D")}}]}
     if unico:
         o["selection"] = [{"properties": {"strictSingleSelect": lit("true")}}]
+    if varios:                                                # marca várias com um clique, sem precisar do Ctrl
+        o["selection"] = [{"properties": {"singleSelect": lit("false"), "selectAllCheckboxEnabled": lit("true")}}]
     if padrao:
         o["general"] = [{"properties": {"filter": {"filter": condicao(ent, c, [padrao])}}}]
+    if busca:                                                 # caixa de pesquisa dentro da lista
+        o.setdefault("general", [{"properties": {}}])[0]["properties"]["selfFilterEnabled"] = lit("true")
     v = visual("slicer", {"queryState": {"Values": {"projections": [proj(col(ent, c), nome, True)]}}}, o)
     if nome:
         v.setdefault("visualContainerObjects", {})["title"] = [{"properties": {"show": lit("false")}}]
@@ -298,8 +306,10 @@ PY_GEMEO = """d = dataset.sort_values("Ranking").iloc[0]
 A, B, PAR = int(d["idx_alvo"]), int(d["idx_gemeo"]), str(float(d["Parecido %"]))
 """ + PY_BASE
 PY_COMPARAR = """d = dataset.iloc[0]
-A, B, PAR = int(d["Escolhido A"]) if d["Escolhido A"] == d["Escolhido A"] else -1, int(d["Escolhido B"]) if d["Escolhido B"] == d["Escolhido B"] else -1, "-"
-""" + PY_BASE
+num = lambda v: int(v) if v == v and v is not None else -1
+A, B = num(d["Escolhido A"]), num(d["Escolhido B"])
+ANOS_A, ANOS_B = str(d["Filtro A"]), str(d["Filtro B"])
+""" + PY_BASE.replace("str(A), str(B), PAR, saida", '"jogadores", str(A), ANOS_A, str(B), ANOS_B, saida')
 
 
 def python_visual(campos, script):
@@ -355,12 +365,14 @@ i = [((20, 6, 500, 40), texto(["Gêmeo lado a lado"], 20)),
 i.append(((20, 70, 1240, 900), python_visual([col("gemeos", "idx_alvo"), col("gemeos", "idx_gemeo"), col("gemeos", "Ranking"), col("gemeos", "Parecido %")], PY_GEMEO)))
 pagina("lado_a_lado", "2. Gêmeo lado a lado", i, 980)
 
-# 3. Comparar dois jogadores quaisquer
-i = [((20, 6, 440, 40), texto(["Comparar dois jogadores"], 20)),
-     ((20, 42, 440, 22), texto(["Qualquer jogador de 2025-2026 com 900+ min (exceto goleiros). Percentil contra a função do jogador A na Série A"], 9, False, "#5F6368")),
-     ((470, 4, 390, 60), segmentacao("comparar_a", "Jogador A", "Jogador A (azul)", True, "Kaio Jorge | Cruzeiro | Serie A 2026")),
-     ((870, 4, 390, 60), segmentacao("comparar_b", "Jogador B", "Jogador B (laranja)", True, "Nicolas Jackson | Aston Villa | Premier League 2026"))]
-i.append(((20, 70, 1240, 900), python_visual([med("comparar_a", "Escolhido A"), med("comparar_a", "Escolhido B")], PY_COMPARAR)))
+# 3. Comparar dois jogadores quaisquer (cada um uma vez, com todas as temporadas; filtro de temporada opcional)
+i = [((20, 6, 350, 40), texto(["Comparar dois jogadores"], 20)),
+     ((20, 42, 350, 22), texto(["Sem filtro de temporada = tudo o que temos, de 2018 a 2026. Sem copas."], 9, False, "#5F6368")),
+     ((375, 4, 300, 60), segmentacao("comparar_a", "Jogador A", "Jogador A (azul)", True, ROTULO_A, busca=True)),
+     ((680, 4, 130, 60), segmentacao("comparar_a", "Temporada A", "Temporada A", varios=True)),
+     ((825, 4, 300, 60), segmentacao("comparar_b", "Jogador B", "Jogador B (laranja)", True, ROTULO_B, busca=True)),
+     ((1130, 4, 130, 60), segmentacao("comparar_b", "Temporada B", "Temporada B", varios=True))]
+i.append(((20, 70, 1240, 900), python_visual([med("comparar_a", x) for x in ("Escolhido A", "Escolhido B", "Filtro A", "Filtro B")], PY_COMPARAR)))
 pagina("comparar", "3. Comparar dois jogadores", i, 980)
 
 # 2. Relatório do jogador

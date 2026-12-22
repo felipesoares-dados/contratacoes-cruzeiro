@@ -57,6 +57,9 @@ PRIORIDADE = [
     (1, "Brazil", "Mineiro U20", [2026, 2025, 2024]),
     (1, "Brazil", "Paulista - U20", [2026, 2025, 2024]),
     (1, "Brazil", "Carioca U20", [2026, 2025, 2024]),
+    # Carioca (principal) e Série D: estudo à parte
+    (2, "Brazil", "Carioca - 1", [2026, 2025, 2024, 2023, 2022]),
+    (2, "Brazil", "Serie D", [2025]),
     (1, "World", "CONMEBOL Libertadores U20", [2026, 2025, 2024]),
     (2, "Argentina", "Liga Profesional Argentina", [2026, 2025, 2024, 2023, 2022]),
     (2, "Uruguay", "Primera División", [2026, 2025, 2024, 2023, 2022]),

@@ -815,8 +815,9 @@ print(f"Nos perfis com {MIN_MINUTOS}+ min: sem posse do time {100 * b.posse_medi
     md("""
 - Nas **contagens** (gols, desarmes, dribles), vazio quer dizer **zero**: a API não grava o que não aconteceu. Ela não é coerente nisso:
   em gols e passes decisivos o zero vem quase sempre vazio; em assistências vem escrito (47% de zeros entre os preenchidos). O sentido é o mesmo, e o tratamento troca vazio por 0.
-- **Passes** vazios são diferentes: aparecem em ligas ou jogos em que a API não mediu passes. Ali zero seria mentira, mas no perfil da temporada
-  o efeito é pequeno (o jogador tem dezenas de jogos).
+- **Passes** vazios são diferentes: aparecem em ligas ou jogos em que a API não mediu passes. Ali zero seria mentira.
+  O caso mais grave é a Série A: não há passes certos antes de setembro de 2020 nem duelos de agosto a dezembro de 2019. Regra: se numa partida **ninguém** tem valor
+  numa métrica, a partida fica sem dado nela; com menos da metade dos minutos medidos, a métrica da temporada fica vazia.
 - **Nota** vazia = jogo sem nota. Fica vazia e a média da temporada usa só os jogos com nota. A nota 0 (276 casos) também virou vazio.
 - **Data de nascimento** vazia em poucos jogadores: a idade fica vazia e esses jogadores saem só do filtro de idade.
 
@@ -1138,10 +1139,12 @@ print("Métricas que recebem ajuste de liga:", ", ".join(AJUSTA))
 """),
     md("""
 Resultado honesto: **o ajuste não serve para tudo.**
-- Ajuda em 10 métricas: quanto o jogador é **driblado**, a **nota**, quantos **duelos** disputa, os **dribles tentados**, os **chutes**, os **passes**, a **% de passe certo**, os **gols**, as **faltas cometidas** e os **desarmes**. Essas mudam de verdade com o nível da liga.
-- Interceptações ficaram por pouco abaixo do corte (2,9%). Em assistências, % de drible certo e bloqueios, o ajuste **piora** a previsão. Mudam muito de um ano para o outro por outros motivos (seção 8 do Passo 08), e o efeito da liga se perde no ruído.
+- Ajuda em 9 métricas: quanto o jogador é **driblado**, quantos **duelos** disputa, a **nota**, a **% de passe certo**, os **dribles tentados**, os **chutes**, os **passes**, os **gols** e as **faltas cometidas**. Essas mudam de verdade com o nível da liga.
+- Desarmes ficaram por pouco abaixo do corte (2,9%). Em assistências o ajuste não muda nada; em % de drible certo e bloqueios, **piora** a previsão. Mudam muito de um ano para o outro por outros motivos (seção 8 do Passo 08), e o efeito da liga se perde no ruído.
 
 Regra adotada: só recebe ajuste a métrica em que ele reduz o erro em pelo menos 3%. As outras ficam como estão.
+
+*Correção de 22/12/2026: a API não mediu passes certos na Série A antes de setembro de 2020 nem duelos de agosto a dezembro de 2019, e esses jogos entravam como zero. Agora ficam sem dado. O ganho em % de passe certo subiu de 4,8% para 7,8%, e desarmes, que passava raspando (3,3%), ficou de fora.*
 
 ## 8. Incerteza
 
@@ -1182,7 +1185,7 @@ Argentina, México e Arábia Saudita logo abaixo; MLS, Rússia e Bélgica um deg
 Colômbia, Equador, Chile e Peru bem abaixo. A Holanda abaixo da Série A surpreende: pode ser a nota da API, que infla em ligas de muito gol. Ligas em cinza têm poucas trocas e intervalo largo: o nível delas é chute educado.
 
 **Gêmeos com nível ajustado.** Cada número do candidato vira "equivalente Série A" (nas métricas que passaram na seção 7) e o percentil é calculado
-contra **todos** os jogadores da Série A de 2022 a 2026 na mesma função, não contra a liga dele.
+contra **todos** os jogadores da Série A de 2018 a 2026 na mesma função, não contra a liga dele.
 """),
     py(r"""
 ef = fat.pivot_table(index="liga", columns="metrica", values="efeito")
@@ -1232,7 +1235,7 @@ depois do desconto da liga, os números dele ainda ficarem perto dos do jogador 
 
 - **Ligas com poucas trocas** (Paraguai e Ucrânia, com menos de 10; Catar e Portugal 2ª divisão, com menos de 40) têm nível incerto; o Ridge as puxa para perto da Série A, o que pode **superestimar** ligas fracas pouco ligadas.
 - **Quem troca de liga não é sorteado:** quem vai para a Europa costuma estar no auge, e quem volta, em queda. O termo "um ano a mais" absorve só parte disso.
-- **Só 10 das 17 métricas passaram na validação.** As outras seguem sem ajuste: o percentil delas contra a Série A mistura estilo e nível sem correção.
+- **Só 9 das 17 métricas passaram na validação.** As outras seguem sem ajuste: o percentil delas contra a Série A mistura estilo e nível sem correção.
 - **Uma liga não tem um nível só:** o topo da Argentina é mais forte que o fundo da Série A. O efeito é a média da liga.
 """),
 ])
@@ -1351,9 +1354,9 @@ salvar_figura(fig, "gemeos_perfil_artur")
 plt.show()
 """),
     md("""
-- **Lateral-direito:** passes decisivos (P74) e desarmes (P68) acima da mediana, gols bem abaixo (P9). Um lateral que cria e marca, não que finaliza.
-- **Lateral-esquerdo:** o mais agressivo sem a bola: desarmes P78, faltas cometidas P75, duelos P71; e ainda cria (passes decisivos P69).
-- **Zagueiro:** muitos passes (P87), passe certo (P73) e interceptações (P65). Fora isso, perto ou abaixo da mediana.
+- **Lateral-direito:** passes decisivos (P74) e desarmes (P73) acima da mediana, gols bem abaixo (P9). Um lateral que cria e marca, não que finaliza.
+- **Lateral-esquerdo:** o mais agressivo sem a bola: desarmes P82, faltas cometidas P75, duelos P69; e ainda cria (passes decisivos P69).
+- **Zagueiro:** muitos passes (P87), passe certo (P65) e interceptações (P65). Fora isso, perto ou abaixo da mediana.
 
 ## 6. Modelo
 
@@ -1401,13 +1404,13 @@ padrao
     md("""
 A resposta muda com a posição:
 
-- **Lateral-direito: padrão claro.** Só 11% dos laterais-direitos da Série A ficam mais perto do perfil do que a referência típica. Ele escolhe o mesmo tipo.
-- **Lateral-esquerdo e zagueiro: padrão fraco** (36% e 37%). Há uma tendência, mas os jogadores dele variam bastante.
+- **Lateral-direito: padrão claro.** Só 12% dos laterais-direitos da Série A ficam mais perto do perfil do que a referência típica. Ele escolhe o mesmo tipo.
+- **Lateral-esquerdo e zagueiro: sem padrão claro** (41% nos dois; o acaso seria 50%). Os jogadores dele variam quase tanto quanto os da Série A inteira.
   Para zagueiro, com 14 referências de tipos diferentes, um "perfil médio" descreve mal cada um deles. Por isso a busca é **um a um** (seção 9).
 
 Isso responde a pergunta do projeto (estilo fixo ou adaptação?) **por posição**: no lateral-direito, estilo fixo; no lateral-esquerdo e no zagueiro, ele trabalha mais com o que tem.
 
-*Com a base de 19/12 (todas as ligas da API), o zagueiro passou de 53% (sem padrão) para 37%: mais jogadores na Série A e fatores de liga refeitos mudaram a régua.*
+*Este número é sensível à base: o zagueiro já deu 53%, 37% e agora 41% (22/12, com os jogos que a API não mediu fora da conta). O lateral-direito ficou entre 6% e 12% em todas as versões. Só a conclusão do lateral-direito é firme.*
 
 ## 8. Validação fora da amostra
 
@@ -1430,8 +1433,8 @@ print("Mediana dos jogadores do Cruzeiro 2026:", fora["posição no ranking (%)"
 fora
 """),
     md("""
-O perfil do Braga e do Botafogo põe o **Fagner entre os 3% mais parecidos** de 38 laterais-direitos da Série A 2026 e o **Fabrício Bruno em 10%** dos 85 zagueiros.
-Os laterais restantes ficam entre 34% e 47%, e dois zagueiros perto do fim (Villalba 67%, João Marcelo 70%). A mediana (38%) fica abaixo de 50%: o perfil reconhece os jogadores que ele escalou **melhor que o acaso, mas sem folga**.
+O perfil do Braga e do Botafogo põe o **Fagner entre os 3% mais parecidos** de 38 laterais-direitos da Série A 2026 e o **Fabrício Bruno em 8%** dos 85 zagueiros.
+Os laterais restantes ficam entre 26% e 41%, e dois zagueiros mais para o fim (Villalba 64%, João Marcelo 71%). A mediana (34%) fica abaixo de 50%: o perfil reconhece os jogadores que ele escalou **melhor que o acaso, mas sem folga**.
 Cuidado: Fagner, William, Kaiki e Fabrício Bruno **já estavam** no Cruzeiro. Ele os escalou, mas não os escolheu no mercado.
 
 ## 9. Resultado
@@ -1523,12 +1526,12 @@ plt.show()
     md("""
 - **Vitinho** é o 4º de 151 laterais-direitos e continua 4º quando sai do perfil: o resultado não é ele parecido consigo mesmo.
   A nota equivalente (P69) diz que, além de igual, ele está acima da mediana da Série A.
-- **Lorenzo** fica na parte de baixo da lista (91º de 134). Depois do desconto da Série B, a nota cai para P23, e o estilo é outro: **dribla e chuta muito mais** que o lateral-esquerdo do Artur
+- **Lorenzo** fica na parte de baixo da lista (84º de 134). Depois do desconto da Série B, a nota cai para P23, e o estilo é outro: **dribla e chuta muito mais** que o lateral-esquerdo do Artur
   e **participa menos** (passes P12, interceptações P11, nenhuma assistência). É o retrato de uma temporada de Série B aos 19 anos, não um veredito sobre o potencial.
 
 ### Zagueiros: um a um
 
-Como o padrão de zagueiro é fraco, cada zagueiro do Cruzeiro 2026 ganha a própria lista de gêmeos (útil se um deles sair, como o Jonathan Jesus).
+Como não há padrão claro de zagueiro, cada zagueiro do Cruzeiro 2026 ganha a própria lista de gêmeos (útil se um deles sair, como o Jonathan Jesus).
 """),
     py(r"""
 for _, r in artur[(artur.posicao == "Zagueiro") & (artur.time == "Cruzeiro")].iterrows():
@@ -1978,9 +1981,9 @@ pd.crosstab(pd.qcut(s_.nota_antes, 3, labels=["nota própria baixa", "média", "
 """),
     md("""
 **Leitura honesta:**
-- **Jogar parecido com os titulares não ajuda:** o % que vira titular é quase o mesmo do quinto menos parecido ao mais parecido (34% a 36%, com um pico isolado de 44%).
+- **Jogar parecido com os titulares não ajuda:** o % que vira titular é quase o mesmo no quinto menos parecido (36%) e no mais parecido (37%); no meio oscila sem ordem (de 29% a 42%).
   A distância de estilo parece separar (42% x 33%), mas é porque quem tem perfil "médio" é quem jogou mais minutos antes, e isso o modelo já vê.
-- **Chegar melhor que os titulares** tem um degrau claro (24% → 42%), mas quase todo ele vem da **nota própria** do jogador (correlação de 0,71).
+- **Chegar melhor que os titulares** tem um degrau claro (24% → 44%), mas quase todo ele vem da **nota própria** do jogador (correlação de 0,71).
   Na tabela cruzada sobra um efeito pequeno só no meio (nota média: 28% pior que os titulares x 41% melhor).
 - **No modelo nada disso acrescenta** (ganhos de zero, faixas dos dois lados do zero).
 - Conclusão: com métricas de evento por 90, o "encaixe de estilo" não prevê quem vira titular. Isso **não** quer dizer que o estilo não importa para o técnico:
@@ -2072,7 +2075,7 @@ salvar("Passo_12_ferramenta_de_gemeos.ipynb", [
 **Como o "parecido" é calculado** (`scripts/montar_base_gemeos.py` e `notebooks/src/gemeos.py`):
 - 17 métricas por 90 da API-Football por jogador e temporada (450+ minutos; sem copas; sem goleiros);
 - o nível da liga é descontado (fatores do Passo 09) nas métricas que passaram na validação; liga sem fator fica com o valor bruto e é marcada;
-- cada valor vira **percentil contra a Série A 2022-2026** na mesma função pelo grid (900+ minutos);
+- cada valor vira **percentil contra a Série A 2018-2026** na mesma função pelo grid (900+ minutos);
 - distância = raiz da média dos quadrados das diferenças de percentil nas métricas escolhidas; **parecido = 100 − distância**.
 """),
     py(r"""
@@ -2221,5 +2224,80 @@ Sem minutos em campo, não dá para dizer se ele marca mais quando o time ganha 
 - **Base sem escalação:** quem joga e não marca não aparece; a busca da base só lista quem fez gol na súmula.
 - **A nota é da API-Football:** fórmula fechada, usada só como referência de forma.
 - **Fonte:** API-Football (plano pago, uso de estudo). Não publicar a base bruta.
+"""),
+], kernel="machine_learning")
+
+salvar("Passo_14_comparar_dois_jogadores.ipynb", [
+    md("""
+# Passo 14 — Comparar dois jogadores pelo nome
+
+Cada jogador aparece **uma vez só**, com **todas as temporadas de liga que temos dele somadas** (2018 a 2026). O filtro de temporada é opcional.
+
+**Como usar** (VS Code, kernel `machine_learning`):
+1. Rode as duas células abaixo. O painel abre com **Kaio Jorge x Gabriel Barbosa**, carreira toda.
+2. Para trocar, digite parte do nome ou do clube em **Jogador A** e **Jogador B** (sem acento funciona) e clique no jogador na lista.
+3. **Para filtrar**, clique numa temporada em **Temporadas** (Ctrl + clique marca mais de uma). Cada jogador tem o seu filtro: dá para comparar o Gabriel de 2019 com o Kaio de 2026, ou o jogador com ele mesmo.
+4. Aperte **Comparar**.
+
+Entram jogadores de linha com 450+ minutos somados. Goleiros e copas ficam de fora.
+"""),
+    py("""
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+from src import comparar
+
+temps = comparar.carregar_temporadas()
+lista = comparar.jogadores(temps)
+print(f"{len(lista):,} jogadores, {len(temps):,} temporadas somadas, de {temps.temporada.min()} a {temps.temporada.max()}".replace(",", "."))
+"""),
+    py("""
+comparar.painel(temps, "Kaio Jorge", "Gabriel Barbosa Flamengo")
+"""),
+    md("""
+(Se aparecer só um texto no lugar dos botões, confira se o kernel no canto superior direito é o `machine_learning` e rode a célula de novo.)
+
+## Sem botões: troque os nomes e, se quiser, as temporadas
+
+`None` = todas as temporadas. Para filtrar: `[2026]` ou `[2025, 2026]`.
+"""),
+    py("""
+JOGADOR_A, TEMPORADAS_A = "Kaio Jorge", None
+JOGADOR_B, TEMPORADAS_B = "Gabriel Barbosa Flamengo", None
+
+a, b = comparar.escolher(lista, JOGADOR_A), comparar.escolher(lista, JOGADOR_B)
+base, ia, ib = comparar.preparar(temps, a, b, TEMPORADAS_A, TEMPORADAS_B)
+fig = comparar.figura(base, ia, ib)
+plt.show()
+fig = comparar.figura_area(base, ia, ib)
+plt.show()
+display(comparar.tabela(base, ia, ib).style.hide(axis="index"))
+"""),
+    md("""
+## O que entrou na soma, ano a ano
+"""),
+    py("""
+for j in (a, b):
+    print(lista.rotulo[j])
+    display(comparar.ano_a_ano(temps, j).style.hide(axis="index").format(precision=2))
+"""),
+    md("""
+## Como ler
+
+- **Gráfico:** cada linha é uma métrica e cada ponto é um jogador. **Mais à direita é sempre melhor**, inclusive em "foi driblado" e "faltas cometidas", que têm a escala virada.
+- **Gráfico de área:** as mesmas métricas e a mesma escala, agora em roda. **Mais para fora é sempre melhor.** Compare ponta por ponta; o tamanho da área muda com a ordem das métricas e não é uma nota.
+- **"Melhor que 81% dos laterais":** ele supera 81% das campanhas de jogadores da mesma função na Série A de 2018 a 2026 (cada temporada com 900+ minutos é uma campanha). Empate não conta como superar.
+- **A soma é ponderada:** uma temporada de 2.500 minutos pesa mais que uma de 300.
+- **Função:** é a da carreira (onde jogou mais minutos). O filtro de temporada não muda o grupo de comparação.
+- **Nível da liga:** a tabela mostra o número que o jogador fez. A porcentagem já desconta o nível da liga, temporada por temporada.
+- **"Parecidos":** diferença menor que 10 pontos.
+
+**Limites**
+- Carreira longa e carreira curta não são a mesma coisa: a soma inclui o começo e os anos ruins. Para o momento atual, filtre a temporada.
+- **A API não mediu tudo:** na Série A, passes certos só existem a partir de setembro de 2020, e faltam os duelos de agosto a dezembro de 2019. Esses jogos ficam "sem dado" (não viram zero), e o rodapé do gráfico avisa.
+- Finalizações de 2018 até agosto de 2020 vêm cerca de 35% mais altas para todos os jogadores: a API parece ter mudado a contagem. Isso favorece um pouco quem jogou naqueles anos.
+- São números com a bola e duelos; não mostram posicionamento, velocidade nem tática. A nota é uma fórmula fechada da API-Football.
+
+Fonte: API-Football (plano pago, uso de estudo). Não publicar a base bruta.
 """),
 ], kernel="machine_learning")

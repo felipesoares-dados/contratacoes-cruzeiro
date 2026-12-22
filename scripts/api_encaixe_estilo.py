@@ -27,6 +27,8 @@ SAIDA = PASTA / "dados" / "tratados" / "contratacoes_encaixe.parquet"
 CONTAGEM = ["shots_total", "goals_total", "goals_assists", "passes_total", "passes_key", "tackles_total", "tackles_interceptions",
             "tackles_blocks", "duels_total", "dribbles_attempts", "dribbles_past", "fouls_drawn", "fouls_committed"]
 MIN_MIN = 450
+MEDIDAS = ["shots_total", "passes_total", "passes_key", "passes_accuracy", "tackles_total", "tackles_interceptions", "duels_total", "duels_won",
+           "dribbles_attempts", "dribbles_success", "dribbles_past", "fouls_drawn", "fouls_committed"]     # numa partida inteira o total nunca é zero
 
 
 def perfil(rows):
@@ -34,8 +36,12 @@ def perfil(rows):
     mins = rows.games_minutes.fillna(0).sum()
     if mins < MIN_MIN:
         return None, mins
-    v = {c: rows[c].fillna(0).sum() / mins * 90 for c in CONTAGEM}
-    pt, pa = rows.passes_total.fillna(0).sum(), rows.passes_accuracy.fillna(0).sum()
+    v, m = {}, rows.games_minutes.fillna(0)
+    for c in CONTAGEM:                                      # vazio = jogo em que a API não mediu: sai da soma e dos minutos
+        medidos = m[rows[c].notna()].sum() if c in MEDIDAS else mins
+        v[c] = rows[c].fillna(0).sum() / medidos * 90 if medidos >= 0.5 * mins else np.nan
+    q = rows[rows.passes_accuracy.notna()]
+    pt, pa = q.passes_total.fillna(0).sum(), q.passes_accuracy.sum()
     v["passe_certo_pct"] = pa / pt if pt >= 50 else np.nan
     dt, dw = rows.duels_total.fillna(0).sum(), rows.duels_won.fillna(0).sum()
     v["duelo_ganho_pct"] = dw / dt if dt >= 30 else np.nan
@@ -52,6 +58,8 @@ def main():
                                      "dribbles_success", "dribbles_past", "fouls_drawn", "fouls_committed"]).drop_duplicates(["fixture_id", "player_id"])
     extra["passes_accuracy"] = pd.to_numeric(extra.passes_accuracy, errors="coerce")
     e = e.merge(extra, on=["fixture_id", "player_id"], how="left")
+    e[MEDIDAS] = e[MEDIDAS].apply(pd.to_numeric, errors="coerce").fillna(0)
+    e[MEDIDAS] = e[MEDIDAS].where(e.groupby("fixture_id")[MEDIDAS].transform("sum") > 0)      # ninguém com valor na partida = não medido
     jt_por_time = {t: g for t, g in jt.drop_duplicates(["fixture_id", "team_id"]).groupby("team_id")}
     por_jogador = {k: v for k, v in e.groupby("player_id", sort=False)}
     por_clube = {k: v for k, v in e.groupby("team_id", sort=False)}

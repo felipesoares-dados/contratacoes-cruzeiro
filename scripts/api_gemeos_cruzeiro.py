@@ -5,7 +5,7 @@ Posições: lateral-direito, lateral-esquerdo e zagueiro (a imprensa só cita es
 1. Lado do lateral pela coluna do grid da escalação: coluna 1 = esquerda, última coluna = direita
    (conferido: Kaiki, Cuiabano e Alex Telles sempre na coluna 1; Fagner e Vitinho na última).
 2. Valores "equivalente Série A" nas métricas que passaram na validação do Passo 11; percentil contra
-   toda a Série A 2022-2026 na mesma função.
+   toda a Série A 2018-2026 na mesma função.
 3. Referências do Artur Jorge: jogadores com 600+ min na função em Braga 2022 e 2023 (temporadas 22/23 e 23/24),
    Botafogo 2024 e Cruzeiro 2026. Al-Rayyan fica fora (Catar tem poucas trocas e nível incerto).
 4. Perfil do Artur na posição = média dos percentis das referências, ponderada pelos minutos.
@@ -174,7 +174,7 @@ def main() -> None:
     leia = pd.DataFrame({"Leia primeiro": [
         "Gêmeos com nível de liga ajustado para as posições que a imprensa diz que o Cruzeiro procura (lateral-direito, lateral-esquerdo, zagueiro).",
         "Perfil do Artur = média (por minutos) dos percentis dos jogadores que ele usou na posição: Braga 22/23 e 23/24, Botafogo 2024, Cruzeiro 2026.",
-        "Percentis contra toda a Série A 2022-2026 na mesma função, depois do desconto de nível da liga (Passo 11) nas métricas que passaram na validação: "
+        "Percentis contra toda a Série A 2018-2026 na mesma função, depois do desconto de nível da liga (Passo 11) nas métricas que passaram na validação: "
         + ", ".join(NOMES[m] for m in ajusta) + ".",
         "Candidatos: 2025 e 2026, 900+ min, até 28 anos, América do Sul e Portugal, fora do Cruzeiro. Cada jogador aparece uma vez (temporada mais parecida).",
         "'Parecido' mede estilo + nível juntos, não qualidade sozinha: confira a nota equivalente (percentil) ao lado.",

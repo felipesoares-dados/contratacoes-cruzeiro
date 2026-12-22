@@ -25,10 +25,10 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 ![Estabilidade das métricas](relatorios/imagens/api_estabilidade_metricas.png)
 
 **Nível das ligas** ([Passo_09](notebooks/Passo_09_nivel_das_ligas.ipynb))
-- 3.113 trocas de liga (2.114 jogadores, mesma função, temporadas vizinhas) põem 27 ligas na mesma régua, com a Série A como referência.
+- 3.113 trocas de liga (2.114 jogadores, mesma função, temporadas vizinhas) põem 26 ligas na mesma régua, com a Série A como referência.
 - Mesmo jogador, nota em relação à Série A: Premier −0,24; La Liga −0,15; Itália −0,13; Bundesliga −0,10; França −0,05; Portugal +0,01; Turquia +0,03; Argentina, México e Arábia +0,05; MLS +0,09; Série B +0,12; Colômbia +0,15; Equador +0,19; Chile +0,20; Peru +0,22.
-- O ajuste só entra onde melhora a previsão fora da amostra (10 de 17 métricas: driblado −12,6% de erro, nota −11,0%, duelos −9,7%, dribles tentados −7,7%…).
-- Gêmeos com nível ajustado: percentil contra toda a Série A 2022–2026 na mesma função.
+- O ajuste só entra onde melhora a previsão fora da amostra (9 de 17 métricas: driblado −11,1% de erro, duelos −11,0%, nota −10,8%, % de passe certo −7,8%…).
+- Gêmeos com nível ajustado: percentil contra toda a Série A 2018–2026 na mesma função.
 
 ![Força das ligas](relatorios/imagens/nivel_forca_ligas.png)
 
@@ -47,7 +47,7 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 - **Três sinais testados um a um:** concorrência na posição +0,005 de AUC (intervalo encosta no zero), nível da liga de origem e força do clube de destino nada. Clube cheio na posição contrata quem já era reserva, e o modelo já via isso.
 - **Posição fina pelo grid** (7 funções): descreve bem (zagueiro 40% e goleiro 42% viram titular; centroavante 23%, ponta 26%), mas não melhora a previsão. Com dados públicos de antes da chegada, o teto fica perto de AUC 0,66.
 - **Lesões antes da chegada:** com 275 casos (só 2025, Série A) parecia haver sinal (+0,03 de AUC); com a coleta completa (432 casos) o efeito sumiu. Não é sinal geral, e o "promissor" com amostra pequena não entrou no modelo.
-- **Encaixe de estilo com o clube** (`scripts/api_encaixe_estilo.py`): jogar parecido com os titulares da função no clube não prevê quem vira titular; chegar com nota melhor que eles (24% → 42%) é quase só a nota própria. Ganho no modelo: zero. As métricas de evento não captam o que faz o técnico escolher.
+- **Encaixe de estilo com o clube** (`scripts/api_encaixe_estilo.py`): jogar parecido com os titulares da função no clube não prevê quem vira titular; chegar com nota melhor que eles (24% → 44%) é quase só a nota própria. Ganho no modelo: zero. As métricas de evento não captam o que faz o técnico escolher.
 
 ![Teste 2024-2025 por décimo](relatorios/imagens/mercado_decimos.png)
 
@@ -59,7 +59,7 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 
 ### Gêmeos para as posições do Cruzeiro ([Passo_10](notebooks/Passo_10_gemeos_posicoes_do_cruzeiro.ipynb), `relatorios/gemeos_cruzeiro.xlsx`)
 
-Para lateral-direito, lateral-esquerdo e zagueiro, o perfil do Artur Jorge é a média (por minutos) dos jogadores que ele usou na posição em Braga, Botafogo e Cruzeiro, com o nível da liga ajustado (Passo 09). Antes de buscar gêmeos, testei se o padrão existe: as referências do lateral-direito ficam bem mais perto do perfil do que um lateral qualquer da Série A (só 11% da Série A fica mais perto); lateral-esquerdo e zagueiro têm padrão fraco (36% e 37%). Para zagueiro a busca é um a um, por zagueiro do elenco. O alvo Vitinho fica em 4º de 151 laterais-direitos; o Lorenzo, depois do desconto da Série B, em 91º de 134 laterais-esquerdos. Fora da amostra, o perfil feito só com Braga e Botafogo põe os jogadores que ele escalou no Cruzeiro 2026 na mediana de 38% do ranking da Série A (acaso = 50%): melhor que o acaso, sem folga.
+Para lateral-direito, lateral-esquerdo e zagueiro, o perfil do Artur Jorge é a média (por minutos) dos jogadores que ele usou na posição em Braga, Botafogo e Cruzeiro, com o nível da liga ajustado (Passo 09). Antes de buscar gêmeos, testei se o padrão existe: as referências do lateral-direito ficam bem mais perto do perfil do que um lateral qualquer da Série A (só 12% da Série A fica mais perto); lateral-esquerdo e zagueiro não têm padrão claro (41% nos dois; acaso = 50%). Para zagueiro a busca é um a um, por zagueiro do elenco. O alvo Vitinho fica em 4º de 151 laterais-direitos; o Lorenzo, depois do desconto da Série B, em 84º de 134 laterais-esquerdos. Fora da amostra, o perfil feito só com Braga e Botafogo põe os jogadores que ele escalou no Cruzeiro 2026 na mediana de 34% do ranking da Série A (acaso = 50%): melhor que o acaso, sem folga.
 
 ![Padrão por posição](relatorios/imagens/gemeos_padrao_por_posicao.png)
 ![Laterais: parecido x nota](relatorios/imagens/gemeos_laterais_mapa.png)
@@ -70,10 +70,16 @@ Sem coordenadas, o que a API-Football permite mostrar sem inventar dado: **onde 
 
 ![Relatório sem dados de evento: Kaio Jorge 2025-2026](relatorios/imagens/relatorio_sem_eventos_exemplo.png)
 
+### Comparar dois jogadores pelo nome ([Passo_14](notebooks/Passo_14_comparar_dois_jogadores.ipynb))
+
+Cada jogador aparece uma vez, com **todas as temporadas de liga de 2018 a 2026 somadas** (média ponderada pelos minutos), e um filtro de temporada opcional para cada um. Saem um gráfico em que mais à direita é sempre melhor, o gráfico de área e a tabela com o valor e a % de campanhas da função que cada um supera na Série A 2018-2026, com o nível da liga descontado (kernel `machine_learning`).
+- Base: `scripts/montar_base_jogadores.py` → 58,3 mil temporadas de 17,1 mil jogadores de linha com 450+ minutos somados. Copas ficam de fora.
+- Lacunas da API tratadas como "sem dado", não como zero: na Série A não há passes certos antes de setembro/2020 nem duelos de agosto a dezembro/2019.
+
 ### Ferramenta de gêmeos para o scout ([Passo_12](notebooks/Passo_12_ferramenta_de_gemeos.ipynb))
 
 `notebooks/Passo_12_ferramenta_de_gemeos.ipynb` (kernel `machine_learning`, com `ipywidgets` e `mplsoccer`). Busca o jogador, filtra (posição, temporadas, minutos, idade, países, métricas) e lista os gêmeos com o "parecido (%)" e as maiores diferenças; gera radar + curvas de distribuição + cartões e salva CSV e PNG em `relatorios/gemeos/` para a equipe de scout.
-- Base: `scripts/montar_base_gemeos.py` → 43,6 mil jogador-temporadas de 16,4 mil jogadores (jogadores de linha, 450+ min), 17 métricas por 90 com o nível da liga descontado e percentil contra a Série A 2022-2026 na mesma função.
+- Base: `scripts/montar_base_gemeos.py` → 43,6 mil jogador-temporadas de 16,4 mil jogadores (jogadores de linha, 450+ min), 17 métricas por 90 com o nível da liga descontado e percentil contra a Série A 2018-2026 na mesma função.
 - Mostra características parecidas; **não prevê** desempenho (o Passo 11, seção 7e, mostrou que estilo parecido não prevê quem vira titular).
 - Inspirada no "Comparativo de Atletas" da aula (Futebol Interativo), usada só como exemplo.
 
@@ -88,7 +94,7 @@ O mesmo conteúdo dos Passos 12 e 13 num relatório do Power BI, para explorar s
 |---|---|
 | 1. Gêmeos | escolhe um jogador da Série A ou B 2026 (900+ min) e lista os 30 mais parecidos do mundo, com filtro por país e nível da liga; barras métrica a métrica |
 | 2. Gêmeo lado a lado | radar de percentis + curva de cada métrica na Série A, escolhido (azul) x gêmeo (laranja) |
-| 3. Comparar dois jogadores | quaisquer dois jogadores de 2025-2026 (900+ min), lado a lado no mesmo radar |
+| 3. Comparar dois jogadores | quaisquer dois jogadores de linha pelo nome, com todas as temporadas de 2018 a 2026 somadas e filtro de temporada opcional para cada um |
 | 4. Relatório do jogador | jogos, gols, quando participa, placar no momento do lance, parcerias e nota jogo a jogo |
 
 ![Power BI: gêmeos](relatorios/imagens/powerbi_1_gemeos.png)
@@ -114,7 +120,7 @@ O mesmo conteúdo dos Passos 12 e 13 num relatório do Power BI, para explorar s
 │   ├── api_football/         <- tabelas em parquet da API-Football (licença de uso próprio)
 │   └── manuais/              <- registros feitos à mão: vereditos, lesões pela imprensa, observações
 ├── notebooks/
-│   ├── Passo_01 ... Passo_13 <- análises numeradas (gerados por scripts/construir_notebooks.py)
+│   ├── Passo_01 ... Passo_14 <- análises numeradas (gerados por scripts/construir_notebooks.py)
 │   └── src/                  <- código compartilhado: config (caminhos, cores), auxiliares (leitura), graficos
 ├── referencias/
 │   ├── 01_dicionario_de_dados.md
@@ -139,6 +145,7 @@ O mesmo conteúdo dos Passos 12 e 13 num relatório do Power BI, para explorar s
 | Passo_11 | contratações | Contratações de toda a Série A e B: regra objetiva x veredito, nulos como informação, modelo x regras simples, permutação, chegadas de 2026 |
 | Passo_12 | ferramenta | Ferramenta de gêmeos para o scout: busca, filtros, lista com "parecido (%)", radar + curvas + cartões, salva CSV e PNG (kernel `machine_learning`) |
 | Passo_13 | ferramenta | Relatório do jogador sem dados de evento: onde é escalado, gols por minuto e por placar, parcerias, jogo a jogo; base só com a súmula (kernel `machine_learning`) |
+| Passo_14 | ferramenta | Comparar dois jogadores escolhidos pelo nome: gráfico de pontos, gráfico de área e tabela (kernel `machine_learning`) |
 
 Numeração refeita em 19/12/2026 (antes: 05→04, 06→05, 07→06, 08→07, 10→08, 11→09, 12→10; os antigos 04, 08-base e 09 foram para o `Base_Copinha`).
 

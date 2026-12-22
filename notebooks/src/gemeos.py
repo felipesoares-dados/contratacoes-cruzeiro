@@ -120,27 +120,37 @@ def _fmt(m: str, v: float) -> str:
     return f"{v:.2f}"
 
 
-def figura_comparacao(base: pd.DataFrame, idx: int, idx_gemeo: int, metricas: list[str], parecido: float | None = None):
+def _cabecalho(r: pd.Series) -> str:
+    """Linha sob o nome; o comparador (src/comparar.py) manda `descricao` quando soma várias temporadas."""
+    d = r.get("descricao")
+    inicio = d if isinstance(d, str) else f"{r.time} | {r.liga} ({r.pais}) {r.temporada} | {r.posicao} | {r.minutos:.0f} min"
+    return f"{inicio} | {r.idade_hoje:.0f} anos" if pd.notna(r.idade_hoje) else inicio
+
+
+def figura_comparacao(base: pd.DataFrame, idx: int, idx_gemeo: int, metricas: list[str], parecido: float | None = None,
+                      pool: pd.DataFrame | None = None, rotulo_pool: str | None = None):
     """Radar (percentis) + curva de cada métrica na Série A + cartões. Azul = jogador, laranja = gêmeo."""
     from mplsoccer import Radar
 
     a, g = base.loc[idx], base.loc[idx_gemeo]
-    pool = _pool(base, a)
+    pool = _pool(base, a) if pool is None else pool[pool.funcao == a.funcao]
     n = len(metricas)
     fig = plt.figure(figsize=(18, 3.6 + 0.55 * n), facecolor="white")
     gs = GridSpec(3, 2, figure=fig, height_ratios=[1.0, 0.55 * n + 2.4, 1.0], width_ratios=[1, 1.1], hspace=0.18, wspace=0.32, top=0.98, bottom=0.04)
 
     # cabeçalho
+    tam = 11 if len(_cabecalho(a)) + len(_cabecalho(g)) <= 190 else 9      # muitos clubes: letra menor para os dois lados não se encontrarem
     ax = fig.add_subplot(gs[0, :]); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     ax.text(0, 0.95, str(a.jogador), fontsize=22, fontweight="bold", color=COR_JOGADOR, va="top")
-    ax.text(0, 0.50, f"{a.time} | {a.liga} ({a.pais}) {a.temporada} | {a.posicao} | {a.minutos:.0f} min | {a.idade_hoje:.0f} anos",
-            fontsize=11, color=TEXTO, va="top")
+    ax.text(0, 0.50, _cabecalho(a),
+            fontsize=tam, color=TEXTO, va="top")
     ax.text(1, 0.95, str(g.jogador), fontsize=22, fontweight="bold", color=COR_GEMEO, va="top", ha="right")
-    ax.text(1, 0.50, f"{g.time} | {g.liga} ({g.pais}) {g.temporada} | {g.posicao} | {g.minutos:.0f} min | {g.idade_hoje:.0f} anos",
-            fontsize=11, color=TEXTO, va="top", ha="right")
+    ax.text(1, 0.50, _cabecalho(g),
+            fontsize=tam, color=TEXTO, va="top", ha="right")
     sub = f"parecido {parecido:.0f}% | " if parecido is not None else ""
-    ax.text(0.5, 0.0, f"{sub}{n} métricas | percentil contra a Série A 2022-2026 na função {a.funcao} (n={len(pool)}, 900+ min), "
-            f"com o nível da liga descontado", fontsize=10, color=TEXTO_FRACO, ha="center", va="bottom")
+    rot = rotulo_pool or "Série A 2018-2026 (900+ min), com o nível da liga descontado"
+    ax.text(0.5, 0.0, f"{sub}{n} métricas | percentil contra {rot}, na função {a.funcao} (n={len(pool)})",
+            fontsize=10, color=TEXTO_FRACO, ha="center", va="bottom")
     ax.plot([0, 1], [-0.12, -0.12], color=TEXTO_FRACO, lw=0.8, transform=ax.transAxes, clip_on=False)
 
     # radar
@@ -155,12 +165,12 @@ def figura_comparacao(base: pd.DataFrame, idx: int, idx_gemeo: int, metricas: li
                              kwargs_compare={"facecolor": COR_GEMEO, "alpha": 0.55})
     radar.draw_range_labels(ax=axr, fontsize=7, color=TEXTO_FRACO)
     radar.draw_param_labels(ax=axr, fontsize=9.5, color=TEXTO)
-    axr.set_title("Percentil (0 = menor da Série A, 100 = maior)", fontsize=10, color=TEXTO_FRACO, pad=4)
+    axr.set_title(f"Percentil (0 = menor {'da Série A' if rotulo_pool is None else 'do grupo'}, 100 = maior)", fontsize=10, color=TEXTO_FRACO, pad=4)
 
     # curvas (distribuição da Série A na função) com os dois jogadores marcados
     sg = gs[1, 1].subgridspec(n + 1, 1, hspace=0.15, height_ratios=[0.6] + [1] * n)
     axl = fig.add_subplot(sg[0]); axl.axis("off")
-    axl.text(0.30, 0.3, "Distribuição na Série A (cinza)", fontsize=9, color=TEXTO_FRACO, ha="center")
+    axl.text(0.30, 0.3, f"Distribuição {'na Série A' if rotulo_pool is None else 'no grupo de comparação'} (cinza)", fontsize=9, color=TEXTO_FRACO, ha="center")
     axl.text(0.91, 0.3, "valor e percentil", fontsize=9, color=TEXTO_FRACO, ha="center")
     for i, m in enumerate(metricas):
         axk = fig.add_subplot(sg[i + 1])
@@ -300,7 +310,7 @@ def painel(base: pd.DataFrame):
     btn_gemeos.on_click(rodar_gemeos); btn_fig.on_click(rodar_fig); btn_salvar.on_click(rodar_salvar)
     atualizar_lista()
     titulo = w.HTML("<h3 style='margin:4px 0;color:#1f5fbf'>Gêmeos | jogadores com características parecidas</h3>"
-                    "<span style='color:#6b7280'>Para o scout avaliar: não prevê desempenho. Percentis contra a Série A 2022-2026 na mesma função, "
+                    "<span style='color:#6b7280'>Para o scout avaliar: não prevê desempenho. Percentis contra a Série A 2018-2026 na mesma função, "
                     "com o nível da liga descontado.</span>")
     filtros = w.HBox([w.VBox([comparar, min_min, idade, n, ajust]), w.VBox([temporadas, paises])])
     display(w.VBox([titulo, w.HBox([busca, btn_busca]), jogador, filtros, metricas, btn_gemeos, aviso, out_tab,
