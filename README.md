@@ -5,7 +5,7 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 
 | Frente | Situação (22/12/2026) |
 |---|---|
-| **Scouting por perfil** | Perfil do técnico pronto; API-Football completa (47 ligas, 55 mil jogos, 2018–2026) |
+| **Scouting por perfil** | Perfil do técnico pronto; API-Football completa (47 ligas, 52 mil jogos, 2018–2026) |
 | **Contratações da gestão Pedrinho** | Vereditos, ritmo, adaptação e teste honesto de machine learning prontos |
 | **Contratações de toda a Série A e B** | 3,7 mil contratações com regra objetiva de sucesso; modelo validado no tempo (AUC 0,66) |
 
@@ -16,7 +16,7 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 ## Resultados até agora
 
 **Scouting por perfil com a API-Football** ([Passo_08](notebooks/Passo_08_scouting_por_perfil_api.ipynb))
-- 1,24 milhão de linhas jogador-partida tratadas (sem minutos, sem cadastro, duplicados, vazio = 0) viram 90 mil perfis por temporada; 35 mil com 900+ minutos (55 mil jogos, 48 competições).
+- 1,24 milhão de linhas jogador-partida tratadas (sem minutos, sem cadastro, duplicados, vazio = 0) viram 90 mil perfis por temporada; 35 mil com 900+ minutos (52 mil jogos disputados, 48 competições).
 - Função tática tirada do grid da escalação (97% dos titulares): 7 funções, mais finas que a posição da API.
 - **Teste:** o perfil de 17 métricas reconhece o mesmo jogador no ano seguinte: mediana na posição 4,0% da fila (sorteio = 50%); 54% caem entre os 5% mais parecidos (10,4 mil jogadores testados).
 - Métricas de volume (dribles tentados e passes 0,89) são estáveis entre anos; gols (0,63), nota (0,50) e assistências (0,47) oscilam.
