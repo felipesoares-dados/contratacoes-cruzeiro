@@ -3,15 +3,15 @@
 Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cruzeiro (gestão Pedrinho, desde 29/04/2024) como laboratório.
 **Pergunta de mercado:** dado o modelo de jogo de um técnico (Artur Jorge), quais jogadores do mercado se encaixam em cada posição?
 
-| Frente | Situação (19/12/2026) |
+| Frente | Situação (22/12/2026) |
 |---|---|
 | **Scouting por perfil** | Perfil do técnico pronto; API-Football completa (47 ligas, 55 mil jogos, 2018–2026) |
 | **Contratações da gestão Pedrinho** | Vereditos, ritmo, adaptação e teste honesto de machine learning prontos |
 | **Contratações de toda a Série A e B** | 3,7 mil contratações com regra objetiva de sucesso; modelo validado no tempo (AUC 0,66) |
 
-> **Projeto irmão:** a base (sub-20 e abaixo), a Copinha e a lista de observação 2027 ficam em [`../Base_Copinha`](../Base_Copinha/README.md). Separados em 19/12/2026.
+> **Projeto irmão:** a base (sub-20 e abaixo), a Copinha e a lista de observação 2027 ficam em [base-copinha](https://github.com/felipesoares-dados/base-copinha).
 
-> Projeto em construção. Os números abaixo são os resultados atuais; cada um tem o notebook que o reproduz.
+> Cada número abaixo tem o notebook que o reproduz.
 
 ## Resultados até agora
 
