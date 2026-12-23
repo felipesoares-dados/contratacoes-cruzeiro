@@ -9,7 +9,7 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 | **Contratações da gestão Pedrinho** | Vereditos, ritmo, adaptação e teste honesto de machine learning prontos |
 | **Contratações de toda a Série A e B** | 3,7 mil contratações com regra objetiva de sucesso; modelo validado no tempo (AUC 0,66) |
 
-> **Projeto irmão:** a base (sub-20 e abaixo), a Copinha e a lista de observação 2027 ficam em [base-copinha](https://github.com/felipesoares-dados/base-copinha).
+> **Projetos irmãos:** a base (sub-20 e abaixo), a Copinha e a lista de observação 2027 ficam em [base-copinha](https://github.com/felipesoares-dados/base-copinha). Os métodos testados em dados de evento (xA, modelo de jogo, ranking por posição) ficam em [statsbomb-analise](https://github.com/felipesoares-dados/statsbomb-analise).
 
 > Cada número abaixo tem o notebook que o reproduz.
 
