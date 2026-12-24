@@ -15,7 +15,7 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 
 ## Painel do Cruzeiro
 
-**[Painel interativo](painel/index.html)**, em linguagem simples. É um arquivo só: baixe e abra no navegador.
+**[Painel interativo](https://felipesoares-dados.github.io/contratacoes-cruzeiro/painel/)**, em linguagem simples. Abre direto no navegador.
 
 | Aba | O que dá para fazer |
 |---|---|
