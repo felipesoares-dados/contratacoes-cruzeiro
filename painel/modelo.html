@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruzeiro: análise de jogadores</title>
+<meta name="description" content="Compare dois jogadores, veja a análise de quem jogou no Cruzeiro de 2024 a 2026 e descubra quem joga parecido.">
+<style>
+:root{--azul:#0b3b8c;--a:#1f5fbf;--b:#e8710a;--txt:#1b2430;--fraco:#5a6472;--linha:#dfe4ea;--claro:#f3f6fa;--verde:#188038;--verm:#c5362b;--cinza:#8a93a0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--azul);color:#fff;padding:22px 0 0}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 16px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{font:inherit;font-size:17px;color:#dbe6f8;background:none;border:0;padding:12px 16px;cursor:pointer;white-space:nowrap;border-radius:6px 6px 0 0}
+nav button:hover{color:#fff;background:#174a9f}nav button[aria-selected=true]{background:#fff;color:var(--azul);font-weight:600}
+:focus-visible{outline:3px solid #f59b4b;outline-offset:2px}
+main.w{padding-top:28px;padding-bottom:40px;min-height:70vh}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 10px}.sub,.nota{color:var(--fraco)}.sub{max-width:75ch;margin-bottom:18px}.nota{font-size:15px;margin:10px 0 0;max-width:85ch}
+.filtros{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:12px}
+.campo{position:relative;flex:1 1 230px;min-width:0}.campo label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.campo input,.campo select{width:100%;font:inherit;padding:10px 12px;border:1px solid #aeb8c5;border-radius:6px;background:#fff;color:var(--txt);height:47px}
+.campo.pq{flex:0 1 210px}
+.op{position:absolute;z-index:5;left:0;right:0;top:100%;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #aeb8c5;border-radius:6px;max-height:330px;overflow:auto;box-shadow:0 8px 24px #1b243026}
+.op li{padding:8px 10px;border-radius:4px;cursor:pointer;line-height:1.3}.op li span{display:block;font-size:14px;color:var(--fraco)}.op li[aria-selected=true]{background:#e4edfa}.op .vazio{cursor:default;color:var(--fraco)}
+.sug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px;font-size:15px;color:var(--fraco)}
+.bt{font:inherit;font-size:15px;color:var(--azul);background:#fff;border:1px solid #aeb8c5;border-radius:6px;padding:6px 12px;cursor:pointer}.bt:hover{background:var(--claro)}.bt[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 40px;align-items:start}.dois.larg{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}.dois.inv{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--linha);padding-top:18px;margin-bottom:10px}
+.quem h2{display:flex;align-items:center;gap:9px}.quem p{color:var(--fraco);font-size:15px;margin:2px 0 0}
+.mk{display:inline-block;width:13px;height:13px;flex:none;background:var(--a);border-radius:50%}.mk.b{background:var(--b);border-radius:1px;transform:rotate(45deg) scale(.86)}
+.veredito{font-size:20px;line-height:1.4;margin:16px 0 20px;max-width:62ch}
+svg{display:block;max-width:100%}svg text{font-family:inherit;fill:var(--txt)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;border-top:1px solid var(--linha);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-size:14px;color:var(--fraco);border-top:0;vertical-align:bottom}tbody th{font-weight:400}
+.gr th{font-weight:700;padding-top:16px;border-top:0}.v small{display:block;font-size:13px;color:var(--fraco);font-weight:400}.v.g{font-weight:700}
+.tr{width:34%;min-width:90px}.tri{position:relative;height:18px;background:linear-gradient(var(--linha),var(--linha)) 0 50%/100% 2px no-repeat;margin:0 7px}.tri i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--a);border-radius:50%;box-shadow:0 0 0 2px #fff}.tri i.b{background:var(--b);border-radius:1px;transform:rotate(45deg) scale(.86)}
+.cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin:14px 0 28px}
+.cx div{padding:12px 0}.cx b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.cx span{font-size:15px;color:var(--fraco)}
+.bl{margin:0;padding:0;list-style:none}.bl li{display:grid;grid-template-columns:minmax(92px,150px) 1fr;gap:12px;align-items:center;padding:5px 0}.bl .ba{display:flex;align-items:center;gap:8px;padding-right:var(--res,40px)}
+.pc .ba{padding-right:190px}
+.bl i{height:20px;border-radius:0 4px 4px 0;background:var(--a);min-width:2px;flex:none}.bl em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}.bl em small{color:var(--fraco);font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:4px 0 8px;color:var(--txt)}.leg span{display:flex;align-items:center;gap:7px}.leg i:not(.mk){width:12px;height:12px;border-radius:2px;flex:none}
+.lista{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--linha)}.lista button{display:grid;grid-template-columns:28px 1fr auto;gap:8px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--linha);padding:10px 8px;cursor:pointer;align-items:center}
+.lista button:hover{background:var(--claro)}.lista button[aria-pressed=true]{background:#fdeee0}.lista small{display:block;color:var(--fraco);font-size:14px;line-height:1.35}.lista b{font-weight:600}.lista em{font-style:normal;font-size:19px;font-weight:600;text-align:right}.lista em small{font-weight:400}
+.rola{max-height:640px;overflow:auto}.tabx{overflow-x:auto}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;color:var(--azul);padding:6px 0}
+.sec{margin-top:40px;padding-top:24px;border-top:1px solid var(--linha)}
+#dica{position:fixed;z-index:9;pointer-events:none;background:#1b2430;color:#fff;font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:270px;display:none}
+footer{border-top:1px solid var(--linha);padding:18px 0 34px;font-size:15px;color:var(--fraco)}footer a{color:var(--azul)}
+@media(max-width:820px){.inv>div:last-child{order:-1}.inv .rola{max-height:430px;border-top:1px solid var(--linha)}.dois,.dois.larg,.dois.inv{grid-template-columns:minmax(0,1fr)}.quem{gap:0 18px}.campo.pq{flex:1 1 140px}}
+@media(max-width:520px){.pc .ba{padding-right:62px;flex-wrap:nowrap}.pc em small{display:block;line-height:1.2}.pc li{grid-template-columns:88px 1fr}.pc .ba{padding-right:118px}body{font-size:16px}.w{padding:0 16px}.tr{display:none}nav{margin:0 -16px;padding:0 16px}.cx{grid-template-columns:repeat(3,1fr)}.cx b{font-size:25px}.quem h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Cruzeiro: análise de jogadores</h1><nav role="tablist" aria-label="Análises"></nav></div></header>
+<main class="w" id="m"></main>
+<footer><div class="w">Estudo de Felipe Soares. Dados da API-Football e do ogol, até dezembro de 2026. <a href="https://github.com/felipesoares-dados/contratacoes-cruzeiro">Como o estudo foi feito</a></div></footer>
+<div id="dica" role="status"></div>
+<script>
+const D=/*DADOS*/;
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sa=t=>String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const nf=(v,c=0)=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const pl=(n,s,p)=>nf(n)+' '+(n===1?s:p),M=D.mets,PL={'Lateral/Ala':'laterais',Zagueiro:'zagueiros',Volante:'volantes',Meia:'meias',Ponta:'pontas',Centroavante:'centroavantes'};
+const val=(i,v)=>v==null?'sem dado':M[i][3]?nf(v)+'%':nf(v,M[i][0]==='Passes'?1:2);
+const soma=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+
+/* dica ao passar o mouse ou tocar */
+const dica=$('#dica');
+document.addEventListener('pointermove',mostra);document.addEventListener('pointerdown',mostra);
+function mostra(e){const t=e.target.closest&&e.target.closest('[data-d]');if(!t){dica.style.display='none';return}
+ dica.innerHTML=t.dataset.d;dica.style.display='block';const r=dica.getBoundingClientRect();dica.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';dica.style.top=(e.clientY+r.height+24>innerHeight?e.clientY-r.height-12:e.clientY+16)+'px'}
+
+/* campo com busca */
+let nc=0;
+function campo(el,rot,itens,ini,aoEscolher){const id='c'+(++nc);let atual=ini,sel=0,ach=[];
+ el.innerHTML=`<label for="${id}">${rot}</label><input id="${id}" role="combobox" aria-expanded="false" aria-controls="${id}l" autocomplete="off" spellcheck="false"><ul class="op" id="${id}l" role="listbox" hidden></ul>`;
+ const inp=$('input',el),ul=$('ul',el);inp.value=ini?ini.n:'';
+ const fecha=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.value=atual?atual.n:''};
+ const lista=()=>{const p=sa(inp.value).split(/\s+/).filter(Boolean);ach=(inp.dataset.m?itens.filter(x=>p.every(w=>x.k.includes(w))):itens);
+  if(p.length)ach=ach.map(x=>[x,(sa(x.n).startsWith(p.join(' '))?0:sa(x.n).includes(p[0])?1:2)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);ach=ach.slice(0,60);sel=0;
+  ul.innerHTML=ach.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${!i}">${esc(x.n)}<span>${esc(x.s)}</span></li>`).join('')||'<li class="vazio">Nenhum jogador com esse nome aqui.</li>';ul.hidden=false;ul.scrollTop=0;inp.setAttribute('aria-expanded','true')};
+ const pega=i=>{if(!ach[i])return;atual=ach[i];delete inp.dataset.m;fecha();inp.blur();aoEscolher(atual)};
+ inp.onfocus=()=>{delete inp.dataset.m;inp.select();lista()};inp.oninput=()=>{inp.dataset.m=1;lista()};inp.onblur=()=>setTimeout(fecha,120);
+ inp.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(ach.length-1,sel+(e.key==='ArrowDown'?1:-1)));$$('li',ul).forEach((l,i)=>l.setAttribute('aria-selected',i===sel));$$('li',ul)[sel]?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();pega(sel)}else if(e.key==='Escape')inp.blur()};
+ ul.onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-i]');if(l)pega(+l.dataset.i)};
+ return{por:x=>{atual=x;inp.value=x.n}}}
+
+/* gráfico de área: mais para fora é melhor */
+function area(el,ss){const W=Math.min(el.clientWidth||560,580),pq=W<470,fs=pq?11:14,R=W/2-(pq?62:122),H=2*R+(pq?84:100),cx=W/2,cy=H/2,n=M.length;
+ const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,r=R*v/100;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]},f=p=>p.map(v=>v.toFixed(1)).join(',');
+ let s='';for(const v of[25,50,75,100])s+=`<circle cx="${cx}" cy="${cy}" r="${R*v/100}" fill="${v===100?'#f7f9fc':'none'}" stroke="#d3dae3"/>`;
+ s=s.split('/>').filter(Boolean).reverse().join('/>')+'/>';
+ for(let i=0;i<n;i++)s+=`<line x1="${cx}" y1="${cy}" x2="${pt(i,100)[0].toFixed(1)}" y2="${pt(i,100)[1].toFixed(1)}" stroke="#e3e8ee"/>`;
+ for(const q of ss)s+=`<polygon points="${q.p.map((v,i)=>f(pt(i,v??0))).join(' ')}" fill="${q.c}" fill-opacity=".22" stroke="${q.c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+ for(const v of[25,50,75])s+=`<text x="${cx+3}" y="${cy-R*v/100-3}" font-size="${pq?10:12}" style="fill:#5a6472">${v}</text>`;
+ ss.forEach((q,k)=>q.p.forEach((v,i)=>{const[x,y]=pt(i,v??0),r=pq?3.4:4.4;s+=k?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" transform="rotate(45 ${x} ${y})" fill="${q.c}" stroke="#fff" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${q.c}" stroke="#fff" stroke-width="1.5"/>`}));
+ for(let i=0;i<n;i++){const a=-Math.PI/2+2*Math.PI*i/n,c=Math.cos(a),x=cx+(R+(pq?8:12))*c,y=cy+(R+(pq?10:14))*Math.sin(a),anc=Math.abs(c)<.1?'middle':c>0?'start':'end';
+  const t=rot(i,pq),h=fs*1.15,y0=y+fs*.35-(t.length-1)*h/2+(Math.sin(a)<-.9?-(t.length-1)*h/2:0);
+  s+=t.map((l,j)=>`<text x="${x.toFixed(1)}" y="${(y0+j*h).toFixed(1)}" font-size="${fs}" text-anchor="${anc}">${l}</text>`).join('');
+  const p1=pt(i-.5,118),p2=pt(i+.5,118);s+=`<path d="M${cx},${cy}L${f(p1)}L${f(p2)}Z" fill="transparent" data-d="<b>${M[i][0]}</b>${M[i][2]?' (menos é melhor)':''}${ss.map(q=>`<br>${esc(q.n)}: ${q.p[i]==null?'sem dado':q.p[i]}`).join('')}"/>`}
+ el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de área: ${esc(ss.map(q=>q.n).join(' e '))}" style="margin:0 auto">${s}</svg>`+(pq?'<p class="nota">* Nestas duas, menos é melhor: mais para fora é quem foi menos driblado ou fez menos faltas.</p>':'')}
+function rot(i,pq){const m={'Passes para finalização':['Passes para','finalização'],'% de passes certos':['% de passes','certos'],'% de dribles certos':['% de dribles','certos'],'% de duelos ganhos':['% de duelos','ganhos'],'Foi driblado':['Foi driblado','(menos é melhor)'],'Faltas cometidas':['Faltas cometidas','(menos é melhor)'],'Dribles tentados':['Dribles','tentados'],'Duelos disputados':['Duelos','disputados'],'Faltas sofridas':['Faltas','sofridas'],'Nota média':['Nota','média']};
+ const p={'Finalizações':['Finaliza-','ções'],'Assistências':['Assistên-','cias'],'Interceptações':['Intercep-','tações'],'Foi driblado':['Foi','driblado*'],'Faltas cometidas':['Faltas co-','metidas*'],'Passes para finalização':['Passes p/','finalizar']};return(pq&&p[M[i][0]])||m[M[i][0]]||[M[i][0]]}
+
+/* tabela: cada linha uma estatística, com os dois jogadores */
+function tabela(A,B,comValor){let s=`<div class="tabx"><table><thead><tr><th>Estatística</th><th class="tr"></th><th>${esc(A.n)}</th><th>${esc(B.n)}</th></tr></thead><tbody>`,g='';
+ M.forEach((m,i)=>{if(m[1]!==g){g=m[1];s+=`<tr class="gr"><th colspan="4">${g}</th></tr>`}const a=A.p[i],b=B.p[i],d=a==null||b==null?0:a-b,c=(p,v,x)=>`<td class="v${x?' g':''}">${p==null?'–':p}${comValor?`<small>${val(i,v)}</small>`:''}</td>`;
+  s+=`<tr><th>${m[0]}${m[2]?' <small class="sub">(menos é melhor)</small>':''}</th><td class="tr"><div class="tri">${a==null?'':`<i style="left:${a}%"></i>`}${b==null?'':`<i class="b" style="left:${b}%"></i>`}</div></td>${c(a,A.v?.[i],d>=10)}${c(b,B.v?.[i],d<=-10)}</tr>`});
+ return s+'</tbody></table></div>'}
+function placar(A,B){let a=0,b=0,i=0,f=0;M.forEach((m,k)=>{const x=A.p[k],y=B.p[k];if(x==null||y==null)f++;else if(x-y>=10)a++;else if(y-x>=10)b++;else i++});return{a,b,i,f}}
+const como=(q)=>`Como ler: 80 quer dizer melhor que 80 em cada 100 ${q} da Série A de 2018 a 2026. Mais para fora é sempre melhor. Compare ponta por ponta: o tamanho da área não é uma nota.`;
+
+/* ---------- 1. comparar ---------- */
+const CP=D.comparar.map(x=>({...x,s:`${x.o.replace(' (lado ?)','')}, ${x.c}${x.l?'':`, até ${x.u}`}`,k:sa(`${x.n} ${x.c} ${x.o} ${x.x[0][3]}`)})).sort((a,b)=>(b.c==='Cruzeiro'&&b.u===2026)-(a.c==='Cruzeiro'&&a.u===2026)||b.x[0][1]-a.x[0][1]);
+const cpid=p=>CP.find(x=>x.pid===p),nomeClube=(n,c)=>CP.find(x=>x.n===n&&(!c||x.c===c));
+const est={a:cpid(10008),b:nomeClube('Gabriel Barbosa'),ta:0,tb:0};
+function comparar(el){el.innerHTML=`<h2>Comparar dois jogadores</h2><p class="sub">Escolha dois entre ${nf(CP.length)} jogadores: os que passaram pelo Cruzeiro desde 2024 e os das Séries A e B de 2026. Goleiros não entram.</p>
+<div class="filtros"><div class="campo" id="ja"></div><div class="campo pq"><label for="ta">Temporada</label><select id="ta"></select></div><div class="campo" id="jb"></div><div class="campo pq"><label for="tb">Temporada</label><select id="tb"></select></div></div><div class="sug">Exemplos: </div><div id="r"></div>`;
+ const ca=campo($('#ja'),'Primeiro jogador',CP,est.a,x=>{est.a=x;est.ta=0;des()}),cb=campo($('#jb'),'Segundo jogador',CP,est.b,x=>{est.b=x;est.tb=0;des()});
+ $('#ta').onchange=e=>{est.ta=+e.target.value;des()};$('#tb').onchange=e=>{est.tb=+e.target.value;des()};
+ for(const[a,b,z]of[[cpid(10008),nomeClube('Gabriel Barbosa')],[cpid(30408),nomeClube('Lucas Evangelista'),1],[cpid(2411),cpid(25398)],[cpid(10100),cpid(10494)]])if(a&&b){const y=z?1:0;const t=document.createElement('button');t.className='bt';t.textContent=`${a.n} x ${b.n}${z?' em 2026':''}`;t.onclick=()=>{Object.assign(est,{a,b,ta:y,tb:y});ca.por(a);cb.por(b);des()};$('.sug').append(t)}
+ const des=()=>{for(const k of['a','b'])$('#t'+k).innerHTML=est[k].x.map((l,i)=>`<option value="${i}"${i===est['t'+k]?' selected':''}>${i?`${l[0]}, ${esc(l[3])}`:est[k].x.length>2?`Todas (${est[k].x.at(-1)[0]} a ${est[k].x[1][0]})`:'Todas'}</option>`).join('');
+  const L=est.a.x[est.ta],K=est.b.x[est.tb],mesmo=est.a.pid===est.b.pid;history.replaceState(null,'',`#comparar/${est.a.pid}/${est.b.pid}`);
+  if(mesmo&&est.ta===est.tb){$('#r').innerHTML='<p>É o mesmo jogador nas mesmas temporadas. Troque um dos dois ou escolha outra temporada.</p>';return}
+  const A={n:mesmo?`${est.a.n} (${L[0]})`:est.a.n,p:L[4],v:L[5],c:'#1f5fbf'},B={n:mesmo?`${est.b.n} (${K[0]})`:est.b.n,p:K[4],v:K[5],c:'#e8710a'},s=placar(A,B),dif=L[7]!==K[7];
+  const inf=(x,l)=>`${l[8].replace(' (lado ?)','')}${x.i?`, ${x.i} anos`:''}. ${pl(l[2],'jogo','jogos')} de liga e ${nf(l[1])} minutos.<br>${esc(l[3])}`;
+  const[g,p,ng,np]=s.a>=s.b?[A.n,B.n,s.a,s.b]:[B.n,A.n,s.b,s.a];
+  const av=[];if(dif)av.push(`Aqui eles aparecem em funções diferentes (${L[7].toLowerCase()} e ${K[7].toLowerCase()}), e cada um é medido contra jogadores da própria função.`);[[A,L],[B,K]].forEach(([q,l])=>{if(l[1]<900)av.push(`${esc(q.n)} tem só ${nf(l[1])} minutos aqui: números pouco firmes.`);const f=M.filter((m,i)=>q.p[i]==null).map(m=>m[0].toLowerCase());if(f.length)av.push(`${esc(q.n)} está sem dado em ${f.join(', ')}; no gráfico, aparece no zero.`);if(!l[6])av.push(`Parte dos jogos de ${esc(q.n)} é de liga sem ajuste de nível: ele pode parecer melhor do que é.`)});
+  $('#r').innerHTML=`<div class="quem"><div><h2><i class="mk"></i>${esc(A.n)}</h2><p>${inf(est.a,L)}</p></div><div><h2><i class="mk b"></i>${esc(B.n)}</h2><p>${inf(est.b,K)}</p></div></div>
+  <p class="veredito">${ng===np?`Equilíbrio: cada um leva vantagem em ${ng} das 17 estatísticas`:`<b>${esc(g)}</b> leva vantagem em ${ng} das 17 estatísticas, e ${esc(p)}, em ${np}`}. ${s.i?`Em ${s.i}, ${s.i===1?'são parecidos':'eles são parecidos'}.`:''}</p>
+  <div class="dois larg"><div><div id="ar"></div></div><div>${tabela(A,B,1)}</div></div>
+  <p class="nota">${como(dif?'jogadores da mesma função':PL[L[7]])} Na tabela, o número pequeno é o valor por 90 minutos, ou a porcentagem, e o negrito marca vantagem de 10 pontos ou mais. Contam só jogos de liga, com o nível de cada liga descontado. Copas e estaduais ficam de fora.</p>${av.length?`<p class="nota"><b>Atenção:</b> ${av.join(' ')}</p>`:''}`;
+  red=()=>area($('#ar'),[A,B]);red()};des()}
+
+/* ---------- 2. analisar ---------- */
+const POS26=p=>D.comparar.find(x=>x.pid===p);
+const AN=D.analisar.map(x=>{const a=[...new Set(x.j.map(j=>j.a))].sort(),o=x.g?'Goleiro':POS26(x.pid)?.o.replace(' (lado ?)','');return{...x,o,s:`${o?o+', ':''}${a.length>1?a[0]+' a '+a.at(-1):a[0]}, ${pl(x.j.length,'jogo','jogos')}`,k:sa(x.n+' '+(o||'')),m26:soma(x.j.filter(j=>j.a===2026),j=>j.m)}}).sort((a,b)=>b.m26-a.m26||b.j.length-a.j.length);
+const ea={x:AN.find(x=>x.pid===10008),t:0,c:''},FX=['0 a 15','16 a 30','31 a 45+','46 a 60','61 a 75','76 a 90+'],PC=['Perdendo','Empatando','Ganhando'];
+function analisar(el){el.innerHTML=`<h2>Análise de um jogador</h2><p class="sub">${AN.length} jogadores que atuaram pelo Cruzeiro em jogos oficiais de 2024 a 2026. Aqui só contam os jogos pelo clube.</p><div class="filtros"><div class="campo" id="ja"></div><div class="campo pq"><label for="ta">Temporada</label><select id="ta"></select></div><div class="campo pq"><label for="tc">Campeonato</label><select id="tc"></select></div></div><div id="r"></div>`;
+ campo($('#ja'),'Jogador',AN,ea.x,x=>{ea.x=x;ea.t=0;ea.c='';des()});$('#ta').onchange=e=>{ea.t=+e.target.value;ea.c='';des()};$('#tc').onchange=e=>{ea.c=e.target.value;des()};
+ const des=()=>{const x=ea.x,anos=[...new Set(x.j.map(j=>j.a))].sort((a,b)=>b-a),J0=x.j.filter(j=>!ea.t||j.a===ea.t),cs=[...new Set(J0.map(j=>j.c))].sort(),J=J0.filter(j=>!ea.c||j.c===ea.c);history.replaceState(null,'',`#jogador/${x.pid}`);
+  $('#ta').innerHTML=`<option value="0">Todas</option>`+anos.map(a=>`<option${a===ea.t?' selected':''}>${a}</option>`).join('');$('#tc').innerHTML='<option value="">Todos</option>'+cs.map(c=>`<option${c===ea.c?' selected':''}>${c}</option>`).join('');
+  const la=J.flatMap(j=>j.l),g=la.filter(l=>l[0]==='g'),as=la.filter(l=>l[0]==='a'),pen=soma(g,l=>l[4]),min=soma(J,j=>j.m),tit=soma(J,j=>j.t),nt=J.filter(j=>j.n),mw=soma(nt,j=>j.m),nota=nt.length?(mw?soma(nt,j=>j.n*j.m)/mw:soma(nt,j=>j.n)/nt.length):null;
+  const cx=[[J.length,J.length===1?'jogo':'jogos'],[tit,'como titular'],[nf(min),'minutos'],...(x.g?[[soma(J,j=>j.z),'jogos inteiros sem sofrer gol']]:[[g.length,(g.length===1?'gol':'gols')+(pen?`, ${pen} de pênalti`:'')],[as.length,as.length===1?'assistência':'assistências']]),[nota?nf(nota,2):'–','nota média, de 0 a 10']];
+  const fx=FX.map((_,i)=>[g.filter(l=>l[1]===i).length,as.filter(l=>l[1]===i).length,soma(J,j=>j.f[i])]),pc=PC.map((_,i)=>[la.filter(l=>l[2]===i).length,soma(J,j=>j.p[i])]);
+  const cont=L=>Object.entries(L.reduce((o,l)=>(l[3]&&(o[l[3]]=(o[l[3]]||0)+1),o),{})).sort((a,b)=>b[1]-a[1]).slice(0,6),r1=cont(g),r2=cont(as),mp=Math.max(1,...r1.concat(r2).map(q=>q[1])),lis=(r,c)=>`<ul class="bl">${r.map(([n,v])=>`<li><span>${esc(n)}</span><span class="ba"><i style="width:${v/mp*100}%;background:${c}"></i><em>${v}</em></span></li>`).join('')}</ul>`;
+  const comp=POS26(x.pid);
+  $('#r').innerHTML=`<div class="quem" style="grid-template-columns:1fr auto;align-items:center"><div><h2>${esc(x.n)}</h2><p>${esc(x.o||'')}</p></div>${comp?'<button class="bt" id="ir">Comparar com outro jogador</button>':''}</div>
+  <div class="cx">${cx.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>
+  <div class="dois"><div><h3>Onde é escalado</h3><div id="campo"></div></div>
+  <div>${x.g||!la.length?`<h3>Participação em gols</h3><p class="nota">Nenhum gol ou assistência nestes jogos.</p>`:`<h3>Em que minuto participa dos gols</h3><div class="leg"><span><i style="background:var(--a)"></i>Gols</span><span><i style="background:var(--b)"></i>Assistências</span></div><div id="fx"></div>
+  <h3 style="margin-top:28px">Rendimento conforme o placar</h3><p class="nota" style="margin:0 0 6px">Gols e assistências a cada 90 minutos em campo em cada situação</p><ul class="bl pc">${(()=>{const t=pc.map(([n,m])=>m?90*n/m:0),mx=Math.max(...t)||1;return pc.map(([n,m],i)=>`<li><span>${PC[i]}</span><span class="ba"><i style="width:${t[i]/mx*100}%;background:${['var(--verm)','var(--cinza)','var(--verde)'][i]}"></i><em>${m?nf(t[i],2):'–'} <small>${n} em ${nf(m)} min</small></em></span></li>`).join('')})()}</ul>${min<900?'<p class="nota">Poucos minutos: estes números mudam muito com um gol a mais.</p>':''}`}</div></div>
+  ${r1.length||r2.length?`<div class="dois sec"><div><h3>Quem deu o passe para os gols dele</h3>${r1.length?lis(r1,'var(--a)'):'<p class="nota">Nenhum passe registrado.</p>'}</div><div><h3>Quem marcou com passe dele</h3>${r2.length?lis(r2,'var(--b)'):'<p class="nota">Nenhuma assistência.</p>'}</div></div>`:''}
+  ${nt.length>1?`<div class="sec"><h3>Nota jogo a jogo</h3><div class="leg"><span><i style="background:#9dbbe6;border-radius:50%"></i>Jogo</span>${g.length?'<span><i style="background:var(--verde);border-radius:50%"></i>Jogo em que marcou</span>':''}${nt.length>=8?'<span><i style="background:var(--a);height:3px"></i>Média dos últimos 5 jogos</span>':''}</div><div id="nj"></div><p class="nota">Nota da API-Football, que não divulga como calcula. Serve para acompanhar a fase do jogador.</p></div>`:''}
+  <details><summary>Ver todos os jogos</summary><div class="tabx"><table><thead><tr><th>Data</th><th style="text-align:left">Jogo</th><th style="text-align:left">Campeonato</th><th>Minutos</th><th>Gols</th><th>Assist.</th><th>Nota</th></tr></thead><tbody>${[...J].reverse().map(j=>`<tr><td>${j.d.split('-').reverse().join('/')}</td><td style="text-align:left">${j.h?'Cruzeiro':esc(j.v)} ${j.h?j.r:j.r.split(' x ').reverse().join(' x ')} ${j.h?esc(j.v):'Cruzeiro'}</td><td style="text-align:left">${j.c}</td><td>${j.m||'menos de 1'}</td><td>${j.l.filter(l=>l[0]==='g').length||''}</td><td>${j.l.filter(l=>l[0]==='a').length||''}</td><td>${j.n?nf(j.n,1):'–'}</td></tr>`).join('')}</tbody></table></div></details>
+  <p class="nota">Cada jogo conta até 90 minutos, sem os acréscimos.</p>`;
+  if(comp)$('#ir').onclick=()=>{est.a=cpid(x.pid);est.ta=0;if(est.b.pid===x.pid)est.b=nomeClube('Gabriel Barbosa')||CP[1];vai('comparar')};
+  red=()=>{gramado($('#campo'),J);if($('#fx'))faixas($('#fx'),fx);if($('#nj'))notas($('#nj'),nt)};red()};des()}
+function gramado(el,J){const P={};let n=0;J.forEach(j=>{if(j.o){n++;const k=j.o.join();P[k]=(P[k]||0)+1}});if(!n){el.innerHTML='<p class="nota">Sem jogo como titular com escalação registrada.</p>';return}
+ const W=Math.min(el.clientWidth||340,340),H=W*1.36,L='stroke="#9aa5b3" fill="none" stroke-width="1.3"',b=W*.03;let s=`<rect x="${b}" y="${b}" width="${W-2*b}" height="${H-2*b}" ${L}/><line x1="${b}" x2="${W-b}" y1="${H/2}" y2="${H/2}" ${L}/><circle cx="${W/2}" cy="${H/2}" r="${W*.13}" ${L}/>`;
+ for(const y of[b,H-b-H*.15])s+=`<rect x="${W*.22}" y="${y}" width="${W*.56}" height="${H*.15}" ${L}/>`;for(const y of[b,H-b-H*.055])s+=`<rect x="${W*.37}" y="${y}" width="${W*.26}" height="${H*.055}" ${L}/>`;
+ Object.entries(P).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const[x,y]=k.split(',').map(Number),q=v/n,r=W*(.022+.075*Math.sqrt(q)),X=b+(W-2*b)*y/100,Y=H-b-(H-2*b)*x/100;s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="#1f5fbf" fill-opacity=".88" stroke="#fff" stroke-width="1.5" data-d="${pl(v,'jogo','jogos')} nesta posição, ${Math.round(q*100)}%"/>`+(q>=.08?`<text x="${X}" y="${Y+5}" text-anchor="middle" font-size="14" font-weight="600" style="fill:#fff;pointer-events:none">${Math.round(q*100)}%</text>`:'')});
+ el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Posições em que foi escalado">${s}</svg><p class="nota">${n<J.filter(j=>j.t).length?`Escalação registrada em ${n} dos ${J.filter(j=>j.t).length} jogos como titular.`:pl(n,'jogo','jogos')+' como titular.'} O ataque é para cima. É a posição no desenho do time, não o caminho que ele percorre em campo.</p>`}
+function faixas(el,F){const W=Math.min(el.clientWidth||480,540),H=210,mx=Math.max(1,...F.map(f=>f[0]+f[1])),bw=Math.min(52,W/6-14),y=v=>(H-50)*v/mx;let s=`<line x1="0" x2="${W}" y1="${H-26}" y2="${H-26}" stroke="#c9d1db"/>`;
+ F.forEach((f,i)=>{const x=W/6*(i+.5)-bw/2,g=y(f[0]),a=y(f[1]),t=f[0]+f[1],tx=`<b>${FX[i]} min</b><br>${pl(f[0],'gol','gols')}, ${pl(f[1],'assistência','assistências')}<br>${f[2]?nf(90*t/f[2],2)+' a cada 90 minutos jogados':''}`;
+  if(f[0])s+=`<rect x="${x}" y="${H-26-g}" width="${bw}" height="${g}" fill="#1f5fbf"/>`;if(f[1])s+=`<rect x="${x}" y="${H-26-g-a}" width="${bw}" height="${a-(f[0]?2:0)}" fill="#e8710a"/>`;
+  s+=`<text x="${x+bw/2}" y="${H-32-g-a}" font-size="15" font-weight="600" text-anchor="middle">${t}</text><text x="${x+bw/2}" y="${H-7}" font-size="${W<400?12:14}" text-anchor="middle" style="fill:#5a6472">${FX[i]}</text><rect x="${W/6*i}" y="0" width="${W/6}" height="${H}" fill="transparent" data-d="${tx.replace(/"/g,'&quot;')}"/>`});
+ el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Gols e assistências por minuto do jogo">${s}</svg>`}
+function notas(el,N){const W=el.clientWidth||1000,H=250,e=30,lo=Math.min(5.5,...N.map(j=>j.n)),x=i=>e+8+(W-e-20)*(N.length>1?i/(N.length-1):.5),y=v=>H-26-(H-40)*(v-lo)/(10-lo);let s='';
+ for(let v=6;v<=10;v++)s+=`<line x1="${e}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e6eaf0"/><text x="${e-8}" y="${y(v)+5}" text-anchor="end" font-size="13" style="fill:#5a6472">${v}</text>`;
+ let ant=0,ux=-99;N.forEach((j,i)=>{if(j.a!==ant){ant=j.a;if(i)s+=`<line x1="${x(i)-4}" x2="${x(i)-4}" y1="8" y2="${H-22}" stroke="#c2cad5" stroke-dasharray="3 3"/>`;const X=Math.max(x(i),ux+44);ux=X;s+=`<text x="${X}" y="${H-5}" font-size="14" style="fill:#5a6472"${X>W-40?' text-anchor="end"':''}>${j.a}</text>`}});
+ if(N.length>=8)s+=`<polyline fill="none" stroke="#1f5fbf" stroke-width="2" points="${N.map((_,i)=>i<4?'':x(i).toFixed(1)+','+y(soma(N.slice(i-4,i+1),j=>j.n)/5).toFixed(1)).join(' ')}"/>`;
+ N.forEach((j,i)=>{const gl=j.l.filter(l=>l[0]==='g').length,d=`<b>${j.h?'Cruzeiro':esc(j.v)} ${j.h?j.r:j.r.split(' x ').reverse().join(' x ')} ${j.h?esc(j.v):'Cruzeiro'}</b><br>${j.d.split('-').reverse().join('/')}, ${j.c}<br>Nota ${nf(j.n,1)}, ${j.m} min${gl?', '+pl(gl,'gol','gols'):''}`;s+=`<circle cx="${x(i)}" cy="${y(j.n)}" r="${W<500?3.5:4.5}" fill="${gl?'#188038':'#9dbbe6'}" stroke="#fff"/><circle cx="${x(i)}" cy="${y(j.n)}" r="11" fill="transparent" data-d="${d.replace(/"/g,'&quot;')}"/>`});
+ el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Nota em cada jogo">${s}</svg>`}
+
+/* ---------- lista + área, usada em parecidos e Artur Jorge ---------- */
+function listaArea(el,ref,L,i0,extra,texto,q){let i=i0;const des=()=>{const x=L[i];if(!x){el.innerHTML='<p>Nenhum jogador com esses filtros. Aumente a idade ou escolha outro país.</p>';red=()=>{};return}
+ const rolar=$('.rola',el)?.scrollTop||0;el.innerHTML=`<div class="dois larg inv"><div><div class="rola"><ol class="lista">${L.map((y,k)=>`<li><button data-k="${k}" aria-pressed="${k===i}"><span>${y.k}</span><span><b>${esc(y.n)}</b><small>${esc(y.c)}, ${esc(y.pa)}. ${y.i?y.i+' anos. ':''}Dados de ${y.t}, ${nf(y.m)} min${y.us?`.<br>Vale US$ ${nf(y.us,1)} milhões${y.hoje&&!y.hoje.startsWith(y.c)?`. Hoje: ${esc(y.hoje)}`:''}`:''}</small></span><em>${y.s}%<small>parecido</small></em></button></li>`).join('')}</ol></div></div>
+ <div><div class="leg" style="font-size:17px"><span><i class="mk"></i>${esc(ref.n)}</span><span><i class="mk b"></i>${esc(x.n)}</span></div><div id="ar"></div>${difs(ref,x)}<details><summary>Ver os números</summary>${tabela(ref,{...x},0)}</details></div></div><p class="nota">${como(q)} ${texto}</p>`;
+ $('.rola',el).scrollTop=rolar;$$('.lista button',el).forEach(b=>b.onclick=()=>{i=+b.dataset.k;des();if(innerWidth<=820)el.scrollIntoView({block:'start'})});red=()=>area($('#ar'),[{n:ref.n,p:ref.p,c:'#1f5fbf'},{n:x.n,p:x.p,c:'#e8710a'}]);red()};des()}
+function difs(A,B){const d=M.map((m,i)=>[m[0].toLowerCase(),A.p[i]==null||B.p[i]==null?0:B.p[i]-A.p[i]]).filter(x=>Math.abs(x[1])>=20).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4),j=a=>a.map(x=>x[0]).join(', '),u=d.filter(x=>x[1]>0),v=d.filter(x=>x[1]<0);
+ return`<p style="margin-top:12px">${d.length?`<b>Onde ${esc(B.n)} difere:</b> ${u.length?`vai melhor em ${j(u)}`:''}${u.length&&v.length?'; ':''}${v.length?`vai pior em ${j(v)}`:''}.`:`Nenhuma diferença grande para ${esc(A.n)}.`}</p>`}
+
+/* ---------- 3. parecidos ---------- */
+const ep={i:D.parecidos.findIndex(x=>x.pid===30408),p:'',id:99};
+function parecidos(el){el.innerHTML=`<h2>Quem joga parecido</h2><p class="sub">Os 30 jogadores mais parecidos com cada titular do Cruzeiro, na mesma posição, em ligas de vários países. Para quem quer achar um substituto ou reforço.</p><div class="filtros"><div class="campo"><label for="pj">Jogador do Cruzeiro</label><select id="pj">${D.parecidos.map((x,i)=>`<option value="${i}"${i===ep.i?' selected':''}>${esc(x.n)}, ${x.o.toLowerCase()}</option>`).join('')}</select></div><div class="campo pq"><label for="pp">Joga em</label><select id="pp"></select></div><div class="campo pq"><label for="pi">Idade</label><select id="pi">${[[99,'Qualquer idade'],[30,'Até 30 anos'],[27,'Até 27 anos'],[24,'Até 24 anos'],[21,'Até 21 anos']].map(([v,t])=>`<option value="${v}"${v===ep.id?' selected':''}>${t}</option>`).join('')}</select></div></div><div id="r"></div>`;
+ const des=()=>{const x=D.parecidos[ep.i],ps=[...new Set(x.x.map(y=>y.pa))].sort((a,b)=>a.localeCompare(b));if(!ps.includes(ep.p))ep.p='';$('#pp').innerHTML='<option value="">Qualquer país</option>'+ps.map(p=>`<option${p===ep.p?' selected':''}>${p}</option>`).join('');history.replaceState(null,'',`#parecidos/${x.pid}`);
+  const L=x.x.filter(y=>(!ep.p||y.pa===ep.p)&&(ep.id===99||(y.i&&y.i<=ep.id)));listaArea($('#r'),x,L,0,0,`Compara a Série A de 2026 do ${esc(x.n)} pelo Cruzeiro (${nf(x.m)} min) com campanhas de 2025 e 2026. Jogar parecido não garante render igual.${x.pid===30408?' O Gerson vale US$ 18,2 milhões. Os valores são estimativas do ogol, pesquisadas só para cinco nomes; não são o preço que o clube pediria.':' O preço destes jogadores não foi pesquisado.'}`,plural(x.o))};
+ $('#pj').onchange=e=>{ep.i=+e.target.value;ep.p='';des()};$('#pp').onchange=e=>{ep.p=e.target.value;des()};$('#pi').onchange=e=>{ep.id=+e.target.value;des()};des()}
+const plural=o=>/^Lateral/.test(o)?'laterais':PL[o]||'jogadores da posição';
+
+/* ---------- 4. Artur Jorge ---------- */
+const PAD={'Lateral-direito':['Aqui ele repete um tipo de jogador: desarma muito, cria chances e raramente faz gol.'],'Lateral-esquerdo':['Aqui não há um tipo preferido: ele já usou laterais bem diferentes. O perfil é só uma média.'],Zagueiro:['Aqui não há um tipo preferido: ele já usou zagueiros bem diferentes. O perfil é só uma média.']};let pz='Lateral-direito';
+function artur(el){const N=[['Goleiro',7.02,6.78],['Defesa',6.96,6.78],['Meio',7.04,6.67],['Ataque',7.21,6.66]],W=v=>(v-6.4)/(7.4-6.4)*100;
+ el.innerHTML=`<h2>O que o Artur Jorge procura</h2><p class="veredito" style="margin-top:8px">O que mais acompanha a escalação dele é o desempenho: em todos os setores, quem joga sempre tem nota mais alta que quem fica na reserva.</p>
+ <div class="dois"><div><h3>Nota de quem joga sempre e de quem é reserva</h3><div class="leg"><span><i class="mk"></i>Joga sempre</span><span><i class="mk" style="background:#8a93a0"></i>Reserva</span></div><table><tbody>${N.map(([s,a,b])=>`<tr><th style="width:90px">${s}</th><td><div class="tri"><i style="left:${W(b)}%;background:#8a93a0"></i><i style="left:${W(a)}%"></i></div></td><td style="width:120px">${nf(b,2)} e <b>${nf(a,2)}</b></td></tr>`).join('')}</tbody></table><p class="nota">A escala vai de 6,4 a 7,4. Nota do ogol, valor do meio de cada grupo. São os elencos dele no Braga, Botafogo, Al-Rayyan e Cruzeiro.</p></div>
+ <div><h3>E o resto?</h3><table><tbody>${[['Nota alta','Pesa muito, em todos os setores'],['Idade','Pesa um pouco no meio e no ataque'],['Altura','Sem ligação clara'],['Ser brasileiro','Sem ligação clara'],['Ser canhoto','Sem ligação clara']].map(([a,b])=>`<tr><th>${a}</th><td style="text-align:left">${b}</td></tr>`).join('')}</tbody></table><p class="nota">Quem joga mais também tem mais chance de tirar nota boa. Uma coisa acompanha a outra, mas não prova a causa.</p></div></div>
+ <div class="sec"><h2>Quem combina com o que ele usa na defesa</h2><p class="sub">Jogadores de até 28 anos, da América do Sul e de Portugal, fora do Cruzeiro.</p><div class="sug" id="ps"></div><p id="pt"></p><div id="r"></div></div>`;
+ const des=()=>{$('#ps').innerHTML=Object.keys(PAD).map(p=>`<button class="bt" aria-pressed="${p===pz}">${p}</button>`).join('');$$('#ps button').forEach(b=>b.onclick=()=>{pz=b.textContent;des()});$('#pt').textContent=PAD[pz][0];
+  listaArea($('#r'),{n:'O que ele usa',p:D.artur[pz].p},D.artur[pz].x,0,0,`"O que ele usa" é a média de: ${esc(D.artur[pz].r.join('; '))}. O preço dos candidatos não foi pesquisado.`,plural(pz))};des()}
+
+/* ---------- 5. contratações ---------- */
+let ej='';
+function contratacoes(el){const C=D.contratacoes.map(c=>({...c,jn:c.d<'2024-10'?'Meio de 2024':c.d<'2025-06'?'Início de 2025':c.d<'2025-11'?'Meio de 2025':c.d<'2026-05'?'Início de 2026':'Meio de 2026'})),js=[...new Set(C.map(c=>c.jn))],V=[['Deu certo',5,'var(--a)'],['Meio-termo',10,'var(--cinza)'],['Não deu certo',10,'var(--cinza)'],['Ainda é cedo',9,'var(--cinza)']];
+ el.innerHTML=`<h2>Contratações do Cruzeiro</h2><p class="sub">As 34 chegadas ao time principal desde abril de 2024.</p><div class="dois"><div><h3>Quantas deram certo</h3><ul class="bl">${V.map(([n,v,c])=>`<li><span>${n}</span><span class="ba"><i style="width:${v*10}%;background:${c}"></i><em>${v}</em></span></li>`).join('')}</ul><p class="nota">É a avaliação do autor do estudo, até dezembro de 2026. Os 5 que deram certo foram comprados: nenhum veio por empréstimo ou de graça.</p></div>
+ <div><h3>Dá para prever quem vira titular?</h3><ul class="bl" style="--res:56px"><li><span>10% com mais chance</span><span class="ba"><i style="width:54%"></i><em>54%</em></span></li><li><span>10% com menos chance</span><span class="ba"><i style="width:8%;background:var(--cinza)"></i><em>8%</em></span></li></ul><p class="nota">Quantos viraram titulares. O cálculo aprendeu com 3.666 contratações das Séries A e B, usando dados de antes da chegada. Ajuda a separar os extremos, mas erra bastante no meio.</p></div></div>
+ <div class="sec"><h3>As 34 chegadas</h3><div class="sug" id="js"></div><div class="tabx"><table><thead><tr><th>Jogador</th><th style="text-align:left">Veio de</th><th>Custo</th><th>Jogos</th><th>Gols</th><th>Assist.</th><th style="text-align:left">Clube hoje</th></tr></thead><tbody id="tb"></tbody></table></div><p class="nota">Custo em milhões de euros, segundo o ogol. "Não informado" quer dizer que o ogol não traz o valor. Jogos, gols e assistências pelo Cruzeiro, em jogos oficiais.</p></div>`;
+ const des=()=>{$('#js').innerHTML=['Todas',...js].map(j=>`<button class="bt" aria-pressed="${(j==='Todas'?'':j)===ej}">${j}</button>`).join('');$$('#js button').forEach(b=>b.onclick=()=>{ej=b.textContent==='Todas'?'':b.textContent;des()});
+  $('#tb').innerHTML=C.filter(c=>!ej||c.jn===ej).map(c=>`<tr><th>${esc(c.n)}<br><small class="sub">${esc(c.o)}, ${c.i} anos na chegada</small></th><td style="text-align:left">${esc(c.v)}<br><small class="sub">${c.d.slice(5,7)}/${c.d.slice(0,4)}</small></td><td>${c.e?'€ '+nf(c.e,1)+' mi':c.t==='Livre'?'De graça':c.t==='Empréstimo'?'Empréstimo':'Não informado'}</td><td>${c.j}</td><td>${c.g}</td><td>${c.a}</td><td style="text-align:left">${esc(c.h||'–')}</td></tr>`).join('')};red=()=>{};des()}
+
+const ABAS=[['comparar','Comparar dois jogadores',comparar],['jogador','Análise de um jogador',analisar],['parecidos','Quem joga parecido',parecidos],['artur-jorge','O que o Artur Jorge procura',artur],['contratacoes','Contratações',contratacoes]];
+let red=()=>{},tm;
+function vai(id){const a=ABAS.find(x=>x[0]===id)||ABAS[0];$('nav').innerHTML=ABAS.map(x=>`<button role="tab" aria-selected="${x===a}" data-a="${x[0]}">${x[1]}</button>`).join('');$$('nav button').forEach(b=>b.onclick=()=>vai(b.dataset.a));$('nav [aria-selected=true]').scrollIntoView({block:'nearest',inline:'center'});
+ history.replaceState(null,'','#'+a[0]);const s=document.createElement('section');$('#m').replaceChildren(s);a[2](s);scrollTo(0,0)}
+function abre(){const[h,a,b]=location.hash.slice(1).split('/');if(h==='comparar'&&cpid(+a)&&cpid(+b))Object.assign(est,{a:cpid(+a),b:cpid(+b),ta:0,tb:0});if(h==='jogador'){const x=AN.find(x=>x.pid===+a);if(x)Object.assign(ea,{x,t:0,c:''})}if(h==='parecidos'){const i=D.parecidos.findIndex(x=>x.pid===+a);if(i>=0)ep.i=i}vai(h)}
+addEventListener('hashchange',abre);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(()=>red(),120)});abre();
+</script>
+</body>
+</html>

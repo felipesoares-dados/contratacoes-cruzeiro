@@ -40,3 +40,7 @@ relatorios/ritmo_jogadores.*
 powerbi/
 # 8) carreiras de jogadores (dados da API-Football): só locais
 relatorios/carreiras/
+# 9) painel: vai só a página pronta e o código; tabelas intermediárias ficam locais
+painel/dados.json
+painel/artur_planilha.json
+painel/conferir_minutos.csv

@@ -13,6 +13,20 @@ Projeto de ciência de dados sobre **como um clube escolhe jogadores**, com o Cr
 
 > Cada número abaixo tem o notebook que o reproduz.
 
+## Painel do Cruzeiro
+
+**[Painel interativo](painel/index.html)**, em linguagem simples. É um arquivo só: baixe e abra no navegador.
+
+| Aba | O que dá para fazer |
+|---|---|
+| Comparar dois jogadores | Escolher dois entre 1.126 e ver o gráfico de área, com filtro de temporada |
+| Análise de um jogador | Ver gols, posição, parcerias e jogos de cada um dos 80 que atuaram de 2024 a 2026 |
+| Quem joga parecido | Ver os 30 mais parecidos com cada um de 15 jogadores do elenco |
+| O que o Artur Jorge procura | Ver o que acompanha a escalação dele e quem combina com a defesa |
+| Contratações | Ver as 34 chegadas desde abril de 2024 e o que indica quem vira titular |
+
+Uso gratuito e de estudo, sem ligação com o clube. Dados da API-Football e do ogol; a base completa não é republicada.
+
 ## Resultados até agora
 
 **Scouting por perfil com a API-Football** ([Passo_08](notebooks/Passo_08_scouting_por_perfil_api.ipynb))
@@ -125,9 +139,10 @@ O mesmo conteúdo dos Passos 12 e 13 num relatório do Power BI, para explorar s
 ├── referencias/
 │   ├── 01_dicionario_de_dados.md
 │   └── diario_do_projeto.md  <- histórico de decisões, correções e pendências
+├── painel/                   <- painel do Cruzeiro (index.html abre no navegador)
 ├── powerbi/                  <- projeto do Power BI e tabelas (local, fora do repositório; ver os prints no README)
 ├── relatorios/               <- tabelas e planilhas de resultado; imagens/ com as figuras do README
-└── scripts/                  <- coleta (ogol_*.py, api_football_*.py) e cálculo (calcular_*.py, estilo_*.py)
+└── scripts/                  <- coleta (ogol_*.py, api_football_*.py) e cálculo (calcular_*.py, estilo_*.py); painel_*.py monta o painel
 ```
 
 | Notebook | Frente | O que mostra |
